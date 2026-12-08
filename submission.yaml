@@ -1,0 +1,13 @@
+name: ple-evidence-engineer
+model_api: google-cloud/gemini-4-neon
+install: uv venv --python 3.12 /opt/harness/venv && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  TASK_BUDGET_USD: "9.50"
+  ENABLE_AUTHORITY_LEDGER: "true"
+  ENABLE_MUTATION_AUDIT: "true"
+  ENABLE_FRESH_AUDIT: "true"
+  ADAPTIVE_EFFORT: "true"
+  PRIMARY_EFFORT: "high"
+  MAX_OUTPUT_TOKENS: "32000"
+  COMPACT_THRESHOLD_TOKENS: "120000"
