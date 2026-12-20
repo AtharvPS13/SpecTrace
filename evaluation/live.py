@@ -26,7 +26,11 @@ def prompt(task, documents):
         + "\nUse unit "
         + task["unit"]
         + ".\n"
-        + "\n".join(json.dumps(d, separators=(",", ":")) for d in documents)
+        + "\n".join(
+            f"{d['id']} {d['title']} {d['status']} {json.dumps(d['fields'], separators=(',', ':'))} "
+            + " ".join(e["relation"] + " " + e["target"] for e in d["edges"])
+            for d in documents
+        )
     )
     return f"<|im_start|>system\n{SYSTEM}<|im_end|>\n<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n"
 
@@ -48,13 +52,17 @@ def run(weights: Path, split, out, limit=None):
     model = llama_cpp.Llama(
         model_path=str(weights),
         n_ctx=2048,
-        n_threads=4,
-        n_threads_batch=4,
+        n_threads=2,
+        n_threads_batch=2,
         seed=7319,
         verbose=False,
     )
     run_id = uuid.uuid4().hex
     rows = []
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    journal = out / "partial.jsonl"
+    journal.write_text("")
     labels = {r["id"]: r for r in load(split, "labels")}
     for i, task in enumerate(load(split, "inputs")[:limit]):
         with index(task) as store:
@@ -113,6 +121,8 @@ def run(weights: Path, split, out, limit=None):
                         ),
                     )
                 )
+                with journal.open("a") as f:
+                    f.write(json.dumps(rows[-1], allow_nan=False) + "\n")
                 print(task["id"], cfg, round(ms), score["success"], flush=True)
     export(
         out,
@@ -127,8 +137,9 @@ def run(weights: Path, split, out, limit=None):
             seed=7319,
             temperature=0,
             context=2048,
-            threads=4,
+            threads=2,
             max_tokens=128,
             description="Qwen ChatML, one real greedy completion per condition. Direct receives all documents. Retrieval supplies up to three. No controller, provider billing, or official PLE data.",
         ),
     )
+    journal.unlink()
