@@ -274,7 +274,7 @@ def evaluate(scratch, mapping, required, timeout):
     objective = r.get("objective")
     if objective is not None and not (
         isinstance(objective, dict)
-        and objective.get("direction") in {"min", "max", "integer"}
+        and objective.get("direction") in ("min", "max")
         and isinstance(objective.get("name"), str)
         and objective["name"].strip()
         and isinstance(objective.get("unit"), str)
@@ -558,7 +558,7 @@ def operate(scratch, a):
         ):
             return {"verdict": "UNKNOWN", "reason": "objective incomparable"}
         direction = new["direction"]
-        if direction not in {"min", "max", "integer"} or not all(
+        if direction not in ("min", "max") or not all(
             isinstance(v, (int, float)) and math.isfinite(v)
             for v in (old.get("value"), new.get("value"))
         ):

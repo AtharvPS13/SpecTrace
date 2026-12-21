@@ -13,6 +13,7 @@ def main():
             "retrieval",
             "verification",
             "workflow",
+            "schedules",
             "live",
             "official",
         ],
@@ -21,6 +22,11 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--structure",
+        action="store_true",
+        help="Compare greedy graph answers with syntax-constrained decoding",
+    )
     parser.add_argument("--kit", type=Path, default=Path("../google-ple"))
     parser.add_argument(
         "--action",
@@ -50,11 +56,11 @@ def main():
             parser.error(
                 "Supply a local Qwen GGUF with --weights and a positive limit if given"
             )
-        live.run(args.weights, args.split, out, args.limit)
-    elif args.mode == "verification":
+        live.run(args.weights, args.split, out, args.limit, args.structure)
+    elif args.mode in ("verification", "schedules"):
         from .experiments import verification
 
-        verification.run(out, not args.skip_original)
+        verification.run(out, not args.skip_original, args.mode == "schedules")
     elif args.mode == "workflow":
         from .experiments import workflow
 

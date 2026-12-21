@@ -37,6 +37,7 @@ def run(out, include_original=True):
             "no_repair",
             "no_rollback",
             "no_adaptive",
+            "no_search",
         ],
     )
     for r in rows:

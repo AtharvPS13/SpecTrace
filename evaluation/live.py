@@ -43,17 +43,26 @@ def parse(raw):
         return {}
 
 
-def run(weights: Path, split, out, limit=None):
+def run(weights: Path, split, out, limit=None, structure=False):
     import llama_cpp
     from .retrieval import index, search
 
     with weights.open("rb") as file:
         sha = hashlib.file_digest(file, "sha256").hexdigest()
+    variants = ["graph", "constrained"] if structure else ["direct", "lexical", "graph"]
+    threads = 1 if structure else 2
+    grammar = (
+        llama_cpp.LlamaGrammar.from_file(
+            str(Path(__file__).with_name("answer.gbnf")), verbose=False
+        )
+        if structure
+        else None
+    )
     model = llama_cpp.Llama(
         model_path=str(weights),
         n_ctx=2048,
-        n_threads=2,
-        n_threads_batch=2,
+        n_threads=threads,
+        n_threads_batch=threads,
         seed=7319,
         verbose=False,
     )
@@ -66,14 +75,17 @@ def run(weights: Path, split, out, limit=None):
     labels = {r["id"]: r for r in load(split, "labels")}
     for i, task in enumerate(load(split, "inputs")[:limit]):
         with index(task) as store:
-            for cfg in ["direct", "lexical", "graph"][i % 3 :] + [
-                "direct",
-                "lexical",
-                "graph",
-            ][: i % 3]:
+            offset = i % len(variants)
+            for cfg in variants[offset:] + variants[:offset]:
                 model.reset()
                 start = time.perf_counter()
-                ranked = None if cfg == "direct" else search(store, task["query"], cfg)
+                ranked = (
+                    None
+                    if cfg == "direct"
+                    else search(
+                        store, task["query"], "graph" if cfg == "constrained" else cfg
+                    )
+                )
                 docs = (
                     task["docs"]
                     if ranked is None
@@ -85,6 +97,7 @@ def run(weights: Path, split, out, limit=None):
                 query = prompt(task, docs)
                 result = model.create_completion(
                     query,
+                    grammar=grammar if cfg == "constrained" else None,
                     max_tokens=128,
                     temperature=0,
                     repeat_penalty=1.0,
@@ -137,9 +150,13 @@ def run(weights: Path, split, out, limit=None):
             seed=7319,
             temperature=0,
             context=2048,
-            threads=2,
+            threads=threads,
             max_tokens=128,
-            description="Qwen ChatML, one real greedy completion per condition. Direct receives all documents. Retrieval supplies up to three. No controller, provider billing, or official PLE data.",
+            variants=variants,
+            limit=limit,
+            description="Real Qwen ChatML completions with graph context. The constrained arm also uses a syntax grammar with no task-specific facts. No provider or PLE data."
+            if structure
+            else "Qwen ChatML, one real greedy completion per condition. Direct receives all documents. Retrieval supplies up to three. No controller, provider billing, or official PLE data.",
         ),
     )
     journal.unlink()

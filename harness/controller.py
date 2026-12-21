@@ -66,6 +66,7 @@ class Controller:
         self.adaptive = enabled("ADAPTIVE_EFFORT")
         self.primary = os.getenv("PRIMARY_EFFORT", "high")
         self.disputed = False
+        self.final_status = None
         self.fast = False
 
     def reserve(self) -> float:
@@ -279,6 +280,16 @@ class Controller:
                     if name == "declare_phase_complete":
                         self.last_summary = args["summary"]
                         done = True
+                except TimeoutError:
+                    self.trace.record(
+                        phase,
+                        "tool",
+                        "timeout",
+                        tool=name,
+                        valid=valid,
+                        elapsed=time.monotonic() - started,
+                    )
+                    raise
                 except (
                     ValueError,
                     KeyError,
@@ -295,16 +306,6 @@ class Controller:
                         "error": str(err)[:1400],
                         "action": "inspect evidence or correct arguments before retry",
                     }
-                except TimeoutError:
-                    self.trace.record(
-                        phase,
-                        "tool",
-                        "timeout",
-                        tool=name,
-                        valid=valid,
-                        elapsed=time.monotonic() - started,
-                    )
-                    raise
                 self.trace.record(
                     phase,
                     "tool",
@@ -488,6 +489,12 @@ class Controller:
                 10,
             )
             qa = await self.a.run("format") if self.remote.outputs else None
+            self.transition("finalize")
+            if qa:
+                self.trace.record("finalize", "format", qa["verdict"])
+                self.final_status = (
+                    "FORMAT_ONLY" if qa["verdict"] == "PASS" else qa["verdict"]
+                )
             if qa and qa["verdict"] == "PASS" and self.last_summary:
                 self.s.final_message = self.last_summary
                 return self.last_summary
@@ -615,6 +622,11 @@ class Controller:
                 "finalize", "rollback" if rejected else "restore", "verified"
             )
         qa = await self.a.run("format") if self.remote.outputs else None
+        self.final_status = (
+            "UNKNOWN" if self.disputed else self.a.last.get("verdict", "UNKNOWN")
+        )
+        if qa and qa["verdict"] != "PASS":
+            self.final_status = qa["verdict"]
         self.s.final_message = self.a.summary(
             self.last_summary or "Completed the available checks.", qa
         )
@@ -651,9 +663,7 @@ async def run_task(session: Session) -> str:
         finally:
             try:
                 if not session.cancelled.is_set():
-                    verdict = (
-                        "UNKNOWN" if c.disputed else c.a.last.get("verdict", "UNKNOWN")
-                    )
+                    verdict = c.final_status or "UNKNOWN"
                     c.trace.record(
                         c.phase, "final", verdict, elapsed=time.monotonic() - c.started
                     )
