@@ -1,0 +1,26 @@
+{
+  "lexical to graph": {
+    "n": 40,
+    "wins": 24,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.6,
+    "bootstrap95": [
+      0.45,
+      0.75
+    ],
+    "mean_latency_delta_ms": 0.5243947750386724
+  },
+  "current to graph": {
+    "n": 40,
+    "wins": 24,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.6,
+    "bootstrap95": [
+      0.45,
+      0.75
+    ],
+    "mean_latency_delta_ms": 0.30838459998676626
+  }
+}

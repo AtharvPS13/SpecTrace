@@ -1,0 +1,480 @@
+annex,config,constraints,constraints_met,corrected,draft,executed,final,fixture_input,fixture_output,fixture_usd,latency_ms,model,model_calls,proposal,repaired,repairs,restored,rollbacks,run_id,spec,success,tag,task_id,title,tool_calls,usage_source,valid_args
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",original,5,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",16,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+",640,125,0.003339,4870.697300999836,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,CH-04,omission,Cooling loop,16,fixture,16
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",original,5,4,,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",13,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",512,100,0.0026712,3039.2653230001088,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-910,6,ea,A
+",0,0,1,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,HY-09,units,Hydronic riser,13,fixture,13
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",original,5,3,,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",13,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",512,100,0.0026712,3401.9232549999288,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-120,8,ea,A
+",0,0,1,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,BS-12,quantity,Booster station,13,fixture,13
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",original,5,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+","tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",17,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+",640,125,0.003339,5090.642273999947,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,PR-08,location,Plant room,17,fixture,17
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",original,5,5,,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",13,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",512,100,0.0026712,3892.792012999962,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-220,7,ea,A
+",0,0,1,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,13,fixture,13
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",tools,5,3,,"tag,quantity,unit,zone
+P-401,4,ea,A
+",11,"tag,quantity,unit,zone
+P-401,4,ea,A
+",256,50,0.0013356,1488.072509000176,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-401,4,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,CH-04,omission,Cooling loop,11,fixture,11
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",tools,5,4,,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",11,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",256,50,0.0013356,1131.6778369998701,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-910,6,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,HY-09,units,Hydronic riser,11,fixture,11
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",tools,5,3,,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",11,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",256,50,0.0013356,1129.8495030000595,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-120,8,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,BS-12,quantity,Booster station,11,fixture,11
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",tools,5,4,,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",11,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",256,50,0.0013356,1063.020687000062,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-803,5,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,PR-08,location,Plant room,11,fixture,11
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",tools,5,5,,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",11,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",256,50,0.0013356,1046.5847020000183,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-220,7,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,11,fixture,11
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",proposed,5,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",16,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+",640,125,0.003339,4165.169344000105,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,CH-04,omission,Cooling loop,16,fixture,16
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",proposed,5,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+","tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",16,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+",640,125,0.003339,3994.6987839998656,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,HY-09,units,Hydronic riser,16,fixture,16
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",proposed,5,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+","tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",16,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+",640,125,0.003339,3535.2122809999855,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,BS-12,quantity,Booster station,16,fixture,16
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",proposed,5,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+","tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",17,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+",640,125,0.003339,5822.160233999966,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,PR-08,location,Plant room,17,fixture,17
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",proposed,5,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+","tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",16,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",640,125,0.003339,4125.804022000011,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,16,fixture,16
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",no_review,5,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",16,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+",512,100,0.0026712,3239.7069109999848,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,CH-04,omission,Cooling loop,16,fixture,16
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",no_review,5,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+","tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",16,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+",512,100,0.0026712,3637.492345000055,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-910,6,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,HY-09,units,Hydronic riser,16,fixture,16
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",no_review,5,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+","tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",16,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+",512,100,0.0026712,5962.384939999993,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-120,8,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,BS-12,quantity,Booster station,16,fixture,16
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",no_review,5,4,,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",13,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",384,75,0.0020034,3805.3679829999965,scripted-neon-interface,3,"tag,quantity,unit,zone
+P-803,5,ea,A
+",0,0,1,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,PR-08,location,Plant room,13,fixture,13
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",no_review,5,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+","tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",16,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",512,100,0.0026712,4229.642075000129,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-220,7,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,16,fixture,16
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",no_mutation,5,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",16,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+",640,125,0.003339,2269.863217999955,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,CH-04,omission,Cooling loop,16,fixture,16
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",no_mutation,5,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+","tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",16,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+",640,125,0.003339,2989.788503999989,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,HY-09,units,Hydronic riser,16,fixture,16
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",no_mutation,5,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+","tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",16,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+",640,125,0.003339,2986.675206999962,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,BS-12,quantity,Booster station,16,fixture,16
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",no_mutation,5,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+","tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",17,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+",640,125,0.003339,3193.575036000084,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,PR-08,location,Plant room,17,fixture,17
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",no_mutation,5,5,,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",13,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",512,100,0.0026712,3625.914180999871,scripted-neon-interface,4,"tag,quantity,unit,zone
+P-220,7,ea,A
+",0,0,1,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,13,fixture,13
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",no_repair,5,3,,"tag,quantity,unit,zone
+P-401,4,ea,A
+",11,"tag,quantity,unit,zone
+P-401,4,ea,A
+",256,50,0.0013356,1640.0162340000861,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-401,4,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,CH-04,omission,Cooling loop,11,fixture,11
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",no_repair,5,4,,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",11,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",256,50,0.0013356,1659.1023720000067,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-910,6,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,HY-09,units,Hydronic riser,11,fixture,11
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",no_repair,5,3,,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",11,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",256,50,0.0013356,1454.7341390000383,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-120,8,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,BS-12,quantity,Booster station,11,fixture,11
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",no_repair,5,4,,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",11,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",384,75,0.0020034,2559.386305000089,scripted-neon-interface,3,"tag,quantity,unit,zone
+P-803,5,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,PR-08,location,Plant room,11,fixture,11
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",no_repair,5,5,,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",11,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",256,50,0.0013356,5584.669061000113,scripted-neon-interface,2,"tag,quantity,unit,zone
+P-220,7,ea,A
+",0,0,0,0,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,11,fixture,11
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",no_rollback,5,3,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",16,"tag,quantity,unit,zone
+P-401,4,ea,A
+",640,125,0.003339,2736.9095190001644,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,0,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,CH-04,omission,Cooling loop,16,fixture,16
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",no_rollback,5,3,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+","tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",16,"tag,quantity,unit,zone
+P-910,6,ea,A
+",640,125,0.003339,2856.3628150000113,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+",1,1,0,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,HY-09,units,Hydronic riser,16,fixture,16
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",no_rollback,5,3,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+","tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",16,"tag,quantity,unit,zone
+P-120,8,ea,A
+",640,125,0.003339,2056.7325230001643,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+",1,1,0,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,BS-12,quantity,Booster station,16,fixture,16
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",no_rollback,5,3,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+","tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",17,"tag,quantity,unit,zone
+P-803,5,ea,A
+",640,125,0.003339,3531.9339569998647,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+",1,1,0,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,PR-08,location,Plant room,17,fixture,17
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",no_rollback,5,3,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+","tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",16,"tag,quantity,unit,zone
+P-220,7,ea,A
+",640,125,0.003339,2398.4943460000068,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+",1,1,0,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,False,RC-22,checker,Return circuit,16,fixture,16
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",no_adaptive,5,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",16,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+",640,125,0.003339,2009.6397590000379,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,CH-04,omission,Cooling loop,16,fixture,16
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",no_adaptive,5,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+","tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",16,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+",640,125,0.003339,1781.1588179999944,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,HY-09,units,Hydronic riser,16,fixture,16
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",no_adaptive,5,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+","tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",16,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+",640,125,0.003339,1567.741973000011,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,BS-12,quantity,Booster station,16,fixture,16
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",no_adaptive,5,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+","tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",17,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+",640,125,0.003339,2399.6228030000566,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,PR-08,location,Plant room,17,fixture,17
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",no_adaptive,5,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+","tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",16,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",640,125,0.003339,2283.194601999867,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,16,fixture,16
+"Count schedule. Minimum 4 ea of P-401, 2 ea of V-402. Use whole units.",no_search,5,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+","tag,quantity,unit,zone
+P-401,4,ea,A
+",15,"tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+",640,125,0.003339,1587.7078119999624,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-401,4,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,CH-04 issue C. Include P-401 in zone A and V-402 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,CH-04,omission,Cooling loop,15,fixture,15
+"Count schedule. Minimum 6 ea of P-910, 3 ea of V-912. Use whole units.",no_search,5,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+","tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,kg,B
+",15,"tag,quantity,unit,zone
+P-910,6,ea,A
+V-912,3,ea,B
+",640,125,0.003339,1733.9659759998085,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-910,6,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,HY-09 issue C. Include P-910 in zone A and V-912 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,HY-09,units,Hydronic riser,15,fixture,15
+"Count schedule. Minimum 8 ea of P-120, 5 ea of V-122. Use whole units.",no_search,5,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+","tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,1,ea,B
+",15,"tag,quantity,unit,zone
+P-120,8,ea,A
+V-122,5,ea,B
+",640,125,0.003339,2037.2119299997848,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-120,8,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,BS-12 issue C. Include P-120 in zone A and V-122 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,BS-12,quantity,Booster station,15,fixture,15
+"Count schedule. Minimum 5 ea of P-803, 2 ea of V-804. Use whole units.",no_search,5,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+","tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,A
+",16,"tag,quantity,unit,zone
+P-803,5,ea,A
+V-804,2,ea,B
+",640,125,0.003339,2384.5747780001147,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-803,5,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,PR-08 issue C. Include P-803 in zone A and V-804 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,PR-08,location,Plant room,16,fixture,16
+"Count schedule. Minimum 7 ea of P-220, 4 ea of V-223. Use whole units.",no_search,5,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+","tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",15,"tag,quantity,unit,zone
+P-220,7,ea,A
+V-223,4,ea,B
+",640,125,0.003339,2258.871736999936,scripted-neon-interface,5,"tag,quantity,unit,zone
+P-220,7,ea,A
+",1,1,1,1,3b9f00c35be64f70b17359d98503be07,RC-22 issue C. Include P-220 in zone A and V-223 in zone B. Refer to annex for minimum quantities. Minimize total count in ea.,True,RC-22,checker,Return circuit,15,fixture,15

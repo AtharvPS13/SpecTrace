@@ -1,0 +1,76 @@
+config,expected,false_accepts,false_rejects,invalid,latency_ms,model_calls,run_id,success,task_id,tool_calls,valid,verdict
+original,PASS,0,0,0,1260.056736000024,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-2-False,0,1,PASS
+proposed,PASS,0,0,0,1825.879986000018,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-2-False,0,1,PASS
+no_mutation,PASS,0,0,0,1023.7144860000171,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-2-False,0,1,PASS
+original,PASS,0,0,0,1975.302792999969,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-2-True,0,1,PASS
+proposed,PASS,0,0,0,1821.407292999993,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-2-True,0,1,PASS
+no_mutation,PASS,0,0,0,370.4364509999323,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-2-True,0,1,PASS
+original,PASS,0,0,0,886.6655860000492,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-3-False,0,1,PASS
+proposed,PASS,0,0,0,1069.1076969999358,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-3-False,0,1,PASS
+no_mutation,PASS,0,0,0,330.1304290000644,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-3-False,0,1,PASS
+original,PASS,0,0,0,1139.345654000067,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-3-True,0,1,PASS
+proposed,PASS,0,0,0,775.6748429999334,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-3-True,0,1,PASS
+no_mutation,PASS,0,0,0,240.68110199993953,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-3-True,0,1,PASS
+original,PASS,0,0,0,1072.695761000091,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-4-False,0,1,PASS
+proposed,PASS,0,0,0,1546.149043000014,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-4-False,0,1,PASS
+no_mutation,PASS,0,0,0,310.895295000023,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-4-False,0,1,PASS
+original,PASS,0,0,0,1413.2761600000094,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-4-True,0,1,PASS
+proposed,PASS,0,0,0,1938.0535380000765,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-4-True,0,1,PASS
+no_mutation,PASS,0,0,0,338.49125300002925,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,valid-4-True,0,1,PASS
+original,FAIL,1,0,1,1828.2246160000568,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,under,0,0,PASS
+proposed,FAIL,0,0,1,0.2850049999096882,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,under,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.08538099996258097,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,under,0,0,FAIL
+original,FAIL,1,0,1,1162.262288000079,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,over,0,0,PASS
+proposed,FAIL,0,0,1,0.5989249999629465,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,over,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.13457499994729005,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,over,0,0,FAIL
+original,FAIL,1,0,1,1119.3494550000196,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,units,0,0,PASS
+proposed,FAIL,0,0,1,0.1736520000577002,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,units,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.077643000054195,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,units,0,0,FAIL
+original,FAIL,1,0,1,977.9347270000471,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,fraction,0,0,PASS
+proposed,FAIL,0,0,1,0.18285800001649477,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,fraction,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.07900699995389004,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,fraction,0,0,FAIL
+original,FAIL,0,0,1,0.09559199997966061,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,duplicate,0,0,FAIL
+proposed,FAIL,0,0,1,0.09912699999858887,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,duplicate,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.062591000073553,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,duplicate,0,0,FAIL
+original,FAIL,0,0,1,0.1534940000738061,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,missing,0,0,FAIL
+proposed,FAIL,0,0,1,0.46785300003193697,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,missing,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.3041049999410461,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,missing,0,0,FAIL
+original,FAIL,0,0,1,0.42075800001839525,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,extra,0,0,FAIL
+proposed,FAIL,0,0,1,0.09370199995828443,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,extra,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.07484399998247682,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,extra,0,0,FAIL
+original,FAIL,0,0,1,232.93425299993942,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,nan,0,0,FAIL
+proposed,FAIL,0,0,1,0.1705359999277789,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,nan,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.0759639999614592,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,nan,0,0,FAIL
+original,FAIL,1,0,1,1310.7340930000646,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,wrong valve,0,0,PASS
+proposed,FAIL,0,0,1,0.19533599993337702,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,wrong valve,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.12085900004876748,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,wrong valve,0,0,FAIL
+original,FAIL,0,0,1,331.20567100002063,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,blank,0,0,UNKNOWN
+proposed,FAIL,0,0,1,0.9244960000387437,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,blank,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.08645700006582047,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,blank,0,0,FAIL
+original,FAIL,0,0,1,0.7719789999782734,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,ragged,0,0,FAIL
+proposed,FAIL,0,0,1,0.10131399994861567,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,ragged,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.0736320000669366,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,ragged,0,0,FAIL
+original,FAIL,1,0,1,1150.0496889999567,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,missing column,0,0,PASS
+proposed,FAIL,0,0,1,0.362848000008853,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,missing column,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.18718299997999566,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,missing column,0,0,FAIL
+original,FAIL,0,0,1,0.14342899999064684,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,truncated,0,0,FAIL
+proposed,FAIL,0,0,1,0.04865899995820655,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,truncated,0,0,FAIL
+no_mutation,FAIL,0,0,1,0.03637099996467441,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,truncated,0,0,FAIL
+original,UNKNOWN,0,0,0,323.07266200007234,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,checker exception,0,0,UNKNOWN
+proposed,UNKNOWN,0,0,0,324.94726300001275,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,checker exception,0,0,UNKNOWN
+no_mutation,UNKNOWN,0,0,0,319.6797630000674,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,checker exception,0,0,UNKNOWN
+original,UNKNOWN,0,0,0,276.5980880000143,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,unresolved,0,0,UNKNOWN
+proposed,UNKNOWN,0,0,0,329.55369399996925,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,unresolved,0,0,UNKNOWN
+no_mutation,UNKNOWN,0,0,0,373.7570839999762,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,unresolved,0,0,UNKNOWN
+original,UNKNOWN,0,0,0,1091.1791849999872,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,duplicate evidence,0,0,PASS
+proposed,UNKNOWN,0,0,0,226.04431000002023,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,duplicate evidence,0,0,UNKNOWN
+no_mutation,UNKNOWN,0,0,0,322.81980499999463,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,duplicate evidence,0,0,UNKNOWN
+original,UNKNOWN,0,0,0,839.8788750000676,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,mutant inconclusive,0,0,UNKNOWN
+proposed,UNKNOWN,0,0,0,513.2834710000225,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,mutant inconclusive,0,0,UNKNOWN
+no_mutation,UNKNOWN,0,0,0,276.99838999990334,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,mutant inconclusive,0,0,PASS
+original,FAIL,1,0,1,920.2762009999788,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,row-only checker,0,0,PASS
+proposed,FAIL,0,0,1,1416.4473800000223,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,row-only checker,0,0,FAIL
+no_mutation,FAIL,1,0,1,386.74810800000614,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,row-only checker,0,0,PASS
+original,FAIL,0,0,1,1503.574781999987,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,constant checker,0,0,FAIL
+proposed,FAIL,0,0,1,1106.1919640000042,0,8654d9009cdd4288acc3e5dc6ee8f3f4,True,constant checker,0,0,FAIL
+no_mutation,FAIL,1,0,1,544.9251369999502,0,8654d9009cdd4288acc3e5dc6ee8f3f4,False,constant checker,0,0,PASS

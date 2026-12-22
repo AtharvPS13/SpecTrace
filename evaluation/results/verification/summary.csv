@@ -1,0 +1,4 @@
+answer_rate,argument_validity,avg_input,avg_model_calls,avg_output,avg_peak_python_bytes,avg_tool_calls,citation_correctness,config,constraint_rate,cost_per_success,cost_per_task,execution_success,false_acceptance,false_rejection,median_ms,mrr,n,p95_ms,passed,precision_at_3,recall_at_3,repair_rate,rollback_rate,selection_accuracy,success_rate,unsupported_claim_rate,wilson95
+,,,0,,,0,,original,,,,,0.4666666666666667,0.0,977.9347270000471,,25,1828.2246160000568,16,,,,,,0.64,,"(0.4451849774816539, 0.7975211922554145)"
+,,,0,,,0,,proposed,,,,,0.0,0.0,0.9244960000387437,,25,1825.879986000018,25,,,,,,1.0,,"(0.8668077490609579, 1.0)"
+,,,0,,,0,,no_mutation,,,,,0.13333333333333333,0.0,0.3041049999410461,,25,544.9251369999502,22,,,,,,0.88,,"(0.7004420607907329, 0.9583318284955955)"
