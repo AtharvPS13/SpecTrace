@@ -1,0 +1,98 @@
+{
+  "original to proposed": {
+    "n": 5,
+    "wins": 2,
+    "losses": 0,
+    "ties": 3,
+    "delta": 0.4,
+    "bootstrap95": [
+      0.0,
+      0.8
+    ],
+    "mean_latency_delta_ms": 269.5448998000302
+  },
+  "tools to proposed": {
+    "n": 5,
+    "wins": 4,
+    "losses": 0,
+    "ties": 1,
+    "delta": 0.8,
+    "bootstrap95": [
+      0.4,
+      1.0
+    ],
+    "mean_latency_delta_ms": 3156.7678853999496
+  },
+  "no_review to proposed": {
+    "n": 5,
+    "wins": 1,
+    "losses": 0,
+    "ties": 4,
+    "delta": 0.2,
+    "bootstrap95": [
+      0.0,
+      0.6
+    ],
+    "mean_latency_delta_ms": 153.6900821999552
+  },
+  "no_mutation to proposed": {
+    "n": 5,
+    "wins": 0,
+    "losses": 0,
+    "ties": 5,
+    "delta": 0.0,
+    "bootstrap95": [
+      0.0,
+      0.0
+    ],
+    "mean_latency_delta_ms": 1315.4457038000146
+  },
+  "no_repair to proposed": {
+    "n": 5,
+    "wins": 4,
+    "losses": 0,
+    "ties": 1,
+    "delta": 0.8,
+    "bootstrap95": [
+      0.4,
+      1.0
+    ],
+    "mean_latency_delta_ms": 1749.02731079992
+  },
+  "no_rollback to proposed": {
+    "n": 5,
+    "wins": 5,
+    "losses": 0,
+    "ties": 0,
+    "delta": 1.0,
+    "bootstrap95": [
+      1.0,
+      1.0
+    ],
+    "mean_latency_delta_ms": 1612.5223009999445
+  },
+  "no_adaptive to proposed": {
+    "n": 5,
+    "wins": 0,
+    "losses": 0,
+    "ties": 5,
+    "delta": 0.0,
+    "bootstrap95": [
+      0.0,
+      0.0
+    ],
+    "mean_latency_delta_ms": 2320.3373419999934
+  },
+  "no_search to proposed": {
+    "n": 5,
+    "wins": 0,
+    "losses": 0,
+    "ties": 5,
+    "delta": 0.0,
+    "bootstrap95": [
+      0.0,
+      0.0
+    ],
+    "mean_latency_delta_ms": 2328.1424864000655
+  }
+}

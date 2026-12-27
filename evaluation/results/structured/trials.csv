@@ -1,0 +1,21 @@
+answer_correct,category,citations,claims,config,constraints,constraints_met,correct_citations,estimated_usd,input_tokens,latency_ms,model,model_calls,output_tokens,parsed,precision,recall,rr,run_id,stop,success,task_id,tool_calls,unsupported,usage_source
+False,takeoff,0,0,graph,3,0,0,,182,20872.194088000015,qwen.gguf,1,29,False,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-001,0,0,local tokenizer
+False,takeoff,0,1,constrained,3,1,0,,182,18077.878817000055,qwen.gguf,1,21,True,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-001,0,1,local tokenizer
+False,cache,0,1,constrained,3,0,0,,198,22707.89630299987,qwen.gguf,1,19,True,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-002,0,1,local tokenizer
+False,cache,0,0,graph,3,0,0,,198,29770.108931999857,qwen.gguf,1,28,False,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-002,0,0,local tokenizer
+True,capacity,0,1,graph,3,1,0,,208,27166.024896999945,qwen.gguf,1,61,True,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-003,0,1,local tokenizer
+True,capacity,0,1,constrained,3,1,0,,208,13166.035789000034,qwen.gguf,1,18,True,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-003,0,1,local tokenizer
+False,manual,0,0,constrained,3,1,0,,187,25187.140966000014,qwen.gguf,1,18,True,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-004,0,0,local tokenizer
+False,manual,0,0,graph,3,0,0,,187,20809.134460999987,qwen.gguf,1,27,False,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-004,0,0,local tokenizer
+False,revision,0,0,graph,3,0,0,,218,45993.04638800004,qwen.gguf,1,128,False,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,length,False,ENG-005,0,0,local tokenizer
+True,revision,2,1,constrained,3,2,0,,218,16712.848961999953,qwen.gguf,1,38,True,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-005,0,1,local tokenizer
+False,schedule,3,1,constrained,3,1,2,,214,31423.785702999794,qwen.gguf,1,48,True,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-006,0,1,local tokenizer
+False,schedule,0,0,graph,3,0,0,,214,36883.051828999894,qwen.gguf,1,70,False,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-006,0,0,local tokenizer
+False,hydraulics,0,0,graph,3,0,0,,203,22717.08261599997,qwen.gguf,1,32,False,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-007,0,0,local tokenizer
+False,hydraulics,0,1,constrained,3,1,0,,203,17567.750996000086,qwen.gguf,1,22,True,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-007,0,1,local tokenizer
+False,join,0,1,constrained,3,1,0,,227,19525.992435999797,qwen.gguf,1,21,True,1.0,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-008,0,1,local tokenizer
+False,join,0,0,graph,3,0,0,,227,30637.416322000034,qwen.gguf,1,38,False,1.0,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-008,0,0,local tokenizer
+False,missing,0,0,graph,3,0,0,,199,34112.344549,qwen.gguf,1,29,False,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-009,0,0,local tokenizer
+False,missing,0,1,constrained,3,1,0,,199,24695.617737000022,qwen.gguf,1,21,True,0.3333333333333333,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-009,0,1,local tokenizer
+False,selection,0,1,constrained,3,0,0,,244,18671.974825999998,qwen.gguf,1,22,True,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-010,0,1,local tokenizer
+False,selection,0,0,graph,3,0,0,,244,8477.582369999936,qwen.gguf,1,30,False,0.6666666666666666,1.0,1.0,2e0442de4ad94afe9a23560030093a22,stop,False,ENG-010,0,0,local tokenizer

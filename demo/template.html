@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLE · Schedule review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f35;--muted:#52696d;--line:#d5e0df;--accent:#006c5b;--pale:#e1f4ec;--bad:#a83221;--red:#fff1eb;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c9d7d5;border-radius:8px;background:white;padding:9px 15px;font-weight:600}
+button:disabled{opacity:.48;cursor:default}
+button:not(:disabled):hover,select:hover{border-color:var(--accent);box-shadow:0 1px 5px #0b534016}
+button:focus-visible,select:focus-visible{outline:3px solid #eaa851;outline-offset:3px}
+.max{max-width:1190px;margin:auto;padding:0 32px}
+header{background:#102f34;color:white}
+nav,.between,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav,.between{justify-content:space-between}
+nav{min-height:67px}
+.brand{font-size:16px;letter-spacing:-.35px;font-weight:640}
+.brand svg{color:#9fe6ba}
+.off{font:12px var(--mono);color:#d1ede4;letter-spacing:.3px}
+.off:before{display:inline-block;content:"";width:7px;height:7px;background:#89dab1;border-radius:50%;margin-right:9px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3vw,36px);line-height:1.25;letter-spacing:-1.4px;font-weight:670}
+h2{font-size:21px;letter-spacing:-.6px;font-weight:660}
+h3{font-size:15px}
+p{color:var(--muted)}
+.top{margin:30px 0 23px}
+.top p{margin-top:5px}
+label,small,.eyebrow,th{font-size:11px;font-weight:660;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+label{display:block;margin-bottom:5px}
+select{min-width:235px;padding:10px 14px}
+#steps{display:grid;grid-template-columns:repeat(6,1fr);position:relative;gap:5px;margin-bottom:20px}
+#steps button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--muted);font-size:13px;font-weight:580;padding:12px 12px 14px;border:0;border-radius:7px 7px 0 0;border-bottom:3px solid #cedbd8;background:transparent;text-align:left}
+#steps button[aria-current=true]{background:#e1eee9;border-color:var(--accent);color:#005a4a}
+#steps button.past{border-color:#78ac9f}
+.no{font:12px var(--mono);padding:3px 7px;background:#e4ebe8;border-radius:4px}
+#steps button[aria-current=true] .no{background:var(--accent);color:white}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:stretch}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 5px #173c3204;min-width:0;overflow:hidden}
+.pad{padding:22px 24px}
+.file{font:13px var(--mono);color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:650;color:var(--accent);background:var(--pale);padding:5px 10px;border-radius:6px}
+.failed{background:var(--red);color:var(--bad)}
+.neutral{background:#ecf0f4;color:#4e6271}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:14px 13px;border-bottom:1px solid #e2e9e7}
+th{background:#f5f8f7;font-size:10.5px}
+td:first-child{font-weight:650}
+td:last-child,th:last-child{text-align:right}
+.missing{background:#fff5f1;color:#a83221}
+.total{display:flex;justify-content:space-between;padding:16px 13px 0;color:var(--muted);font-size:14px}
+.total strong{color:var(--ink);font-size:18px}
+#message{display:flex;flex-direction:column;justify-content:space-between}
+#message h2{margin:10px 0}
+#message p{font-size:14px}
+.box{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+#note{font:12px/1.7 var(--mono);overflow-wrap:anywhere}
+.controls{margin:16px 0 25px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+#counter{font:13px var(--mono);color:var(--muted)}
+#tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:0 24px;overflow-x:auto}
+#tabs button{font-size:14px;background:none;border:0;border-radius:0;white-space:nowrap;color:var(--muted);padding:15px 0;border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.inside article{padding-left:15px;border-left:3px solid #90bbac}
+.inside p{font-size:14px;margin:6px 0}
+.detail{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+.scroller{overflow:auto}
+footer{margin:18px 0 35px;color:var(--muted);font-size:12px}
+.down{font-weight:560;font-size:13px;color:var(--accent);text-decoration:none}
+.down:hover{text-decoration:underline}
+#content p{margin-top:10px;font-size:14px}
+#schedule{margin:18px 0 10px}
+@media(max-width:800px){.max{padding:0 18px}.grid{grid-template-columns:1fr}.top{margin:22px 0 15px}.inside{grid-template-columns:1fr;gap:18px}.pad{padding:16px}.top select{width:100%;min-width:0}.top>div{width:100%}#steps{grid-template-columns:repeat(3,1fr)}#steps button{font-size:12px;padding:8px;gap:5px}nav{padding:12px 0;gap:7px}th,td{padding:11px 7px}.off{font-size:11px}.controls button{font-size:13px;padding:8px 11px}#tabs{padding:0 15px;gap:17px}#tabs button{font-size:13px}.row{gap:8px}#counter{font-size:11px}}
+@media(max-width:490px){#tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#tabs button{padding:10px 0}}
+</style>
+</head>
+<body>
+<header><div class="max"><nav>
+<div class="row brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8 16 2 28 8 16 14Z M4 8V23L16 30 28 23V8 M16 14V30 M8 17l3 2 8-8"/></svg>PLE &nbsp; / &nbsp; Verification lab</div>
+<div class="off">Offline replay · Scripted model</div>
+</nav></div></header>
+<main class="max">
+<div class="between top">
+<div><h1>Equipment schedule review</h1><p>Follow a candidate from its first draft to the verified file.</p></div>
+<div><label for="case">Engineering problem</label><select id="case"></select></div>
+</div>
+<div id="steps" aria-label="Execution stages"></div>
+<div class="grid">
+<section class="panel pad" id="tablePanel">
+<div class="between"><h2 id="asset"></h2><span class="chip neutral" id="version"></span></div>
+<div class="file" id="file"></div>
+<div class="scroller" id="schedule"></div>
+<div class="between box"><p id="diff" style="font-size:13px"></p><a id="download" class="down" download="schedule.csv">Download CSV ↓</a></div>
+</section>
+<section class="panel pad" id="message" aria-live="polite">
+<div><span id="verdict" class="chip"></span><h2 id="headline"></h2><p id="body"></p></div>
+<div class="box"><div class="eyebrow" id="caption"></div><div id="note"></div></div>
+</section>
+</div>
+<div class="between controls"><span id="counter"></span><div class="row"><button id="back">← Back</button><button id="next" class="primary">Next step →</button></div></div>
+<section class="panel"><div id="tabs"></div><div class="pad scroller" id="content"></div></section>
+<footer>All records are synthetic. The Python harness executed the checks and file operations. Model replies and usage are scripted. No official PLE scores.</footer>
+</main>
+<script>
+const cases=/*DATA*/{};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const join=a=>a.join('');
+const labels=['Draft','Detect','Repair','Optimize','Reject','Restore'];
+const tabs=['Evidence','Requirements','Tool trace','Compare runs'];
+const issues={omission:'Missing valve',units:'Wrong units',quantity:'Low quantity',location:'Wrong zone',checker:'Weak checker'};
+let step=0,tab=0;
+function btn(label,idx,active,attr){return '<button data-i="'+idx+'" '+attr+'="'+active+'">'+label+'</button>'}
+function table(head,rows){return '<table><thead><tr>'+join(head.map(h=>'<th>'+esc(h)+'</th>'))+'</tr></thead><tbody>'+join(rows.map(r=>'<tr>'+join(r.map(x=>'<td>'+esc(x)+'</td>'))+'</tr>'))+'</tbody></table>'}
+function read(csv){return csv.trim().split('\n').slice(1).map(line=>line.split(','))}
+function render(){
+ const name=$('case').value,data=cases[name],r=data.proposed;
+ const good=read(r.final),first=step<2,offer=step===3||step===4;
+ const csv=first?r.draft:offer?r.proposal:r.final;
+ const rows=read(csv),qty=rows.reduce((s,x)=>s+Number(x[1]),0),min=good.reduce((s,x)=>s+Number(x[1]),0);
+ const failure=name==='location'?'The independent reviewer found the valve in zone A. The governing register assigns zone B.':name==='checker'?'A negative count passed the generated checker. The controller blocked this file until the checker was repaired.':name==='units'?'The valve is listed in kg. The quantity annex specifies a count in ea.':name==='quantity'?'The valve row is below its minimum count. The file cannot be promoted.':'The valve row is absent. Both tags are mandatory under issue C.';
+ const stages=[
+ ['Draft','First export','The worker wrote a CSV and a Python checker. Compare each row with the issue C register and the quantity annex.','Files written','schedule.csv  +  audit.py'],
+ ['Fail',issues[name],failure,'Observed finding',name==='location'?'Review disputed the first approval':r.checks[0].reason],
+ ['Pass','Verified checkpoint',name==='checker'?'The revised checker rejects the negative count and the missing row. The CSV stays unchanged.':'The worker corrected the schedule. The checker passed on an intact copy and rejected both damaged copies. The harness saved the verified bytes.','Mutation controls','Missing row → FAIL · Negative count → FAIL'],
+ ['Staged','A lower count','The optimizer removed the valve. Its staged file appears to save '+(min-qty)+' units. The verified file remains available.','Objective','Minimize installed count · ea'],
+ ['Fail','Proposal rejected','The objective is comparable only for feasible schedules. The mandatory valve is missing, so the smaller total cannot replace the checkpoint.','Acceptance result',r.checks.at(-1).reason],
+ ['Pass','Checkpoint restored','The harness returned to the approved snapshot. The final schedule matches the verified CSV byte for byte.','Final state',r.restored?'Byte comparison → MATCH':'Unconfirmed']
+ ];
+ const [state,title,body,caption,note]=stages[step];
+ $('steps').innerHTML=join(labels.map((l,i)=>btn('<span class="no">0'+(i+1)+'</span>'+l,i,step===i,'aria-current')));
+ Array.from($('steps').children).forEach((b,i)=>{if(i<step)b.className='past';b.onclick=()=>{step=i;render();$('steps').children[i].focus()}});
+ $('asset').textContent=r.title+' · '+r.tag;
+ $('file').textContent='schedule.csv';
+ $('version').textContent=first?'Draft 01':offer?'Candidate 03':step===5?'Final export':'Checkpoint 02';
+ const checked=step===1||step===4;
+ let html='<table><thead><tr><th>Tag</th><th>Count</th><th>Unit</th><th>Zone</th></tr></thead><tbody>';
+ for(const item of good){
+   const actual=rows.find(x=>x[0]===item[0]);
+   if(!actual&&!checked)continue;
+   const bad=checked&&String(actual)!==String(item);
+   html+='<tr class="'+(bad?'missing':'')+'">'+join((actual||[item[0],'Missing','—','—']).map(v=>'<td>'+esc(v)+'</td>'))+'</tr>';
+ }
+ $('schedule').innerHTML=html+'</tbody></table><div class="total">Installed count <strong>'+(first&&name==='units'?'Mixed units':qty+' ea')+'</strong></div>';
+ $('diff').textContent=rows.length+' of '+good.length+' tags present';
+ $('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+ $('verdict').className='chip '+(state==='Fail'?'failed':state==='Pass'?'':'neutral');
+ $('verdict').textContent=state.toUpperCase();
+ for(const [id,text] of Object.entries({headline:title,body,caption,note}))$(id).textContent=text;
+ $('counter').textContent='Step '+(step+1)+' of 6';
+ $('next').textContent=step===5?'Replay ↺':'Next step →';
+ $('back').disabled=!step;
+ $('tabs').innerHTML=join(tabs.map((t,i)=>btn(t,i,i===tab,'aria-pressed')));
+ Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>{tab=i;render();$('tabs').children[i].focus()});
+ const hits=r.events.find(e=>e.tool==='evidence_search').docs;
+ if(tab===0)$('content').innerHTML='<div class="inside">'+join([r.spec,r.annex].map((doc,i)=>'<article><div class="eyebrow">'+esc(hits[i])+' · '+(i?'Quantity annex':'Design register')+'</div><p>'+esc(doc)+'</p></article>'))+'</div><p class="detail">evidence_search (“'+esc(r.tag)+'”) &nbsp; → &nbsp; '+esc(hits.join(' → requires → '))+'</p>';
+ if(tab===1)$('content').innerHTML=table(['Required tag','Minimum','Unit','Zone'],good)+'<p>Include each tag once. Use whole counts, respect both minimums and minimize the total. The verifier checks the table fields. The reviewer checks zone assignments.</p>';
+ if(tab===2)$('content').innerHTML=table(['Phase','Event','Result','Time'],r.events.filter(e=>e.event!=='phase').map(e=>[e.phase,e.tool||e.event,e.docs?e.docs.join(', '):e.status,e.latency_ms.toFixed(1)+' ms']))+'<p>Full recorded execution. Repeated ledger calls register different sources, entities and requirements.</p>';
+ if(tab===3)$('content').innerHTML=table(['Run','Final CSV','Time','Calls¹','In / out²','Plan USD²'],Object.entries(data).map(([key,x])=>[({original:'Original',tools:'Tools only',proposed:'Revised'})[key],x.success?'Pass':'Fail',(x.latency_ms/1000).toFixed(2)+' s',x.model_calls+' / '+x.tool_calls,x.fixture_input+' / '+x.fixture_output,'$'+x.fixture_usd.toFixed(6)]))+'<p>¹ Model / tool calls. ² Simulated token counts and illustrative pricing. Timings are measured locally. The final CSV is graded separately from the checker.</p>';
+}
+$('case').innerHTML=join(Object.keys(cases).map(k=>'<option value="'+esc(k)+'">'+esc(issues[k])+' · '+esc(cases[k].proposed.tag)+'</option>'));
+$('case').onchange=()=>{step=tab=0;render()};
+$('back').onclick=()=>{step=Math.max(0,step-1);render()};
+$('next').onclick=()=>{step=(step+1)%6;render()};
+render();
+</script>
+</body>
+</html>

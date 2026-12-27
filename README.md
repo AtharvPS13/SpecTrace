@@ -1,92 +1,126 @@
-# PLE engineering harness
+# PLE engineering agent harness
 
-A Python 3.12 entry for the Physical-Engineering’s Last Exam agent-harness competition. The default model is Gemini 4 Neon. A controller tracks source authority, asks the model to build a task-specific acceptance checker, tests that checker on damaged copies and retains the last accepted set of deliverables during optimization.
+A Python agent that reads project evidence, builds engineering deliverables and checks the exported files before accepting an optimization. Built for [Physical-Engineering's Last Exam](https://www.kaggle.com/competitions/physical-engineerings-last-exam). The evaluation suite and interactive replay work without Docker or an API key.
 
-## Local verification
+**Can a cheaper schedule still satisfy the specification?** Dropping a required valve makes the total look better. This harness stores an accepted file separately, tries changes on a copy and requires evidence that the new file still covers the original requirements. It also tests the generated checker by giving it deliberately damaged copies.
 
-From the repository root, run the following on Linux or WSL2 with Bash and uv. Dependency installation needs internet access. After installation the tests use only loopback WebSockets, a streaming HTTP fixture and temporary working directories. The task-side helper subprocesses inherit the activated virtual environment.
+[Open the demo guide](docs/DEMO.md) · [Inspect measurements](docs/EXPERIMENTS.md) · [Review the architecture](docs/ARCHITECTURE.md) · [Check submission status](docs/KAGGLE_SUBMISSION.md)
+
+![The offline replay identifies the missing valve and shows the two sources requiring it.](docs/demo.png)
+
+## Try the missing-valve case
+
+Open [demo/index.html](demo/index.html) locally after downloading the repository. It is a self-contained replay of five **scripted** scenarios. Alternatively, from the repository root run the following and visit [localhost](http://127.0.0.1:8766/).
+
+```bash
+python -m http.server 8766 --bind 127.0.0.1 --directory demo
+```
+
+Choose **Missing valve · CH-04**. Compare the register with its annex, step through the repair and download the CSV. The register requires P-401 in A and V-402 in B. The annex requires at least four pumps and two valves. The objective minimizes installed count, a simple proxy for cost.
+
+```csv
+tag,quantity,unit,zone
+P-401,4,ea,A
+V-402,2,ea,B
+```
+
+The first draft lists only the pumps. Verification detects the omission. After repair, the proposed four-unit optimization drops the valve again. The verifier rejects it and the final bytes match the six-unit checkpoint. **Compare runs** shows measured elapsed time alongside explicitly simulated token and price calculations.
+
+## How a run works
+
+```mermaid
+flowchart TD
+  A[Google evaluator] <-->|WebSocket v1| B[Session and controller]
+  B <-->|Streaming tool calls| C[One declared model]
+  B --> D[Inventory and plan]
+  D --> E[FTS5 or BM25 and scoped links]
+  E --> F[Source and requirement records]
+  F --> G[Tools and local MCP apps]
+  G --> H[Reopen exported files]
+  H --> I[Contracts, generated checker and mutations]
+  I -->|FAIL or UNKNOWN, within limits| J[Repair]
+  J --> H
+  I -->|PASS| K[Save verified bytes]
+  K --> L[Review in a fresh context]
+  L -->|Dispute| J
+  L -->|Comparable objective| M[Try one staged optimization]
+  M --> N[Recheck original scope and objective]
+  N -->|Reject| O[Restore checkpoint]
+  N -->|Improve| P[Publish checked copy]
+  O & P --> Q[Final file checks and report]
+  L -->|No objective| Q
+```
+
+* **Evidence.** Page, section and sheet locators accompany SQLite FTS5 results. A Python BM25 fallback keeps retrieval available. Explicit revision and dependency links bring supporting annexes into the tool response through up to two hops. [Retrieval design](docs/RETRIEVAL.md)
+* **Control.** A Python 3.12 async controller uses 13 JSON Schema-validated functions, bounded calls and context compaction. It discovers MCP tools over the evaluator's HTTP relay. One model performs the work and a fresh review. A short, file-free prompt can use a format-only path. [State transitions](docs/ARCHITECTURE.md)
+* **Acceptance.** Native file checks, declared CSV row constraints, workbook cache comparisons, checker read tracking and mutation probes produce PASS, FAIL or UNKNOWN. A staged optimization must keep the checker and accepted constraints fixed and improve a comparable objective. File replacement is atomic per file. [Verification contract](docs/VERIFICATION.md)
+* **Measurement.** Session events omit model text and tool payloads. Independent scoring runs outside the server. JSONL trials, CSV exports, run metadata and paired SQLite comparisons separate scripted, local-model and official work. [Metric definitions](docs/EVALUATION.md)
+
+The runtime uses the OpenAI-compatible streaming client, websockets, SQLite, jsonschema, PyMuPDF, openpyxl and python-docx. The local GGUF experiment uses an optional CPU-only llama.cpp binding. The browser demo uses plain HTML, CSS and JavaScript. Neither development path is imported by the competition service.
+
+## Run the offline suite
+
+### Linux and Windows with WSL2
+
+On Windows, run `wsl --install -d Ubuntu` from an administrator PowerShell if needed. Restart when prompted, open Ubuntu and keep the checkout under the Linux home directory. Use a trusted private checkout or extract the ZIP. With Git, tar and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run from the project root.
 
 ```bash
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
 source .venv/bin/activate
-python -m unittest discover -s tests -v
+uv pip install -r requirements-dev.txt
+python -m evaluation offline --split dev --out runs/dev
+python -m evaluation retrieval --split heldout --out runs/search
+python -m pytest -q --cov=harness --cov=evaluation --cov=serve
+ruff check .
+mypy
 ```
 
-The suite exercises the upstream wire protocol, the single-file and MCP smoke paths, paginated JSON/SSE catalogs, provider request shapes, incomplete-stream retry, cost admission, long logs, image transmission, formula caches, candidate rollback, fresh-review disagreement and cancellation during a pending model request. In the full engineering fixture the first schedule omits a required entity. After repair, the model proposes a cheaper schedule that omits the entity again. The test compares the final serialized bytes with the verified schedule.
-
-## Run the official evaluator
-
-Use sibling directories called `ple` and `ple-harness`. Start from their parent for the checkout commands below. For an extracted source ZIP, initialize a local Git repository so the kit can build a committed entry.
+For the historical comparison, use a checkout containing commit `dce1dec` or clone the supplied Git bundle with `git clone -b feature/agent-evaluation-and-reliability ple-history.bundle ple`. From an extracted ZIP add `--skip-original` to each of the next three commands. The archived [results](evaluation/results/) include the original baseline.
 
 ```bash
-git clone https://github.com/google-research/ple.git ple
-git -C ple checkout 5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2
-git -C ple-harness init -b main
-git -C ple-harness add .
-git -C ple-harness commit -m "Add PLE engineering harness"
-cd ple
-uv run python -m kit validate ../ple-harness
+python -m evaluation verification --out runs/verification
+python -m evaluation schedules --out runs/schedules
+python -m evaluation workflow --out runs/workflow
 ```
 
-The live runs require a **local Docker daemon** and model-proxy access. Put the real `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` in `ple/local.env`, outside the entry. The public dev runner also needs Harbor and a judge for rubric tasks. The pinned upstream instructions cover model and judge setup, resources, and optional predownloaded data. [Model proxy](https://github.com/google-research/ple/blob/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/docs/models.md) · [Dev evaluator](https://github.com/google-research/ple/blob/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/eval/README.md)
+The tests and scripted workflow execute repository-controlled commands and Python checkers on the host. Use only trusted fixtures. A real autonomous agent requires an isolated task environment. The [local-model runner](docs/EVALUATION.md) handles text only. Runtime packages are pinned separately in [requirements.txt](requirements.txt).
 
-```bash
-uv tool install harbor==0.20.0 --with websockets
-uv run python -m kit check ../ple-harness --env-file local.env --cancel-test
-uv run python eval/run.py ../ple-harness --env-file local.env \
-  --tasks engineers-estimate-check,data-hall-mep-routing,fire-test-validation-memo \
-  --trials 1 --no-export
+### Google Colab
+
+Use a private, approved CPU notebook and upload only the source ZIP. Keep credentials and competition data out of the notebook. No Drive mount is required. In a fresh session run the following cells.
+
+```python
+!unzip -q /content/ple-harness.zip -d /content
+%cd /content/ple-harness
+!pip -q install uv
+!uv venv --python 3.12 .venv
+!uv pip install --python .venv/bin/python -r requirements-dev.txt
+!bash -lc 'source .venv/bin/activate && python -m evaluation offline --out runs/dev && python -m pytest -q'
 ```
 
-The first live command checks the model, server, file creation, MCP and cancellation. Fresh source checkouts lack the generated dev evidence that the official kit requires for its final submission-ready status. The second command runs three public tasks serially and preserves any existing exports. For the eventual competition entry, run the official full dev evaluation and commit its genuine exported outputs as directed by the kit. The ZIP contains source and offline fixtures.
+These instructions were exercised on Linux. WSL2, Colab and Azure have separate host policies and were not tested here. See the [Docker and Azure guide](docs/KAGGLE_SUBMISSION.md) for official validation on an authorized machine.
 
-## Where to change behavior
+## What the experiments show
 
-| File | Responsibility |
-| --- | --- |
-| `serve.py`, `taskbridge.py` | Listen on the injected port, process the evaluator’s WebSocket frames and return the latest checkpoint on cancellation. The bridge is the upstream file, copied byte for byte. |
-| `harness/controller.py`, `prompts/` | Phase entry, deadlines, context epochs, one independent review, bounded repairs, and deterministic finalization. |
-| `harness/llm_client.py`, `streaming.py`, `pricing.py` | Stream assembly, per-call provider fields, retry admission, usage reporting and phase spend. |
-| `harness/evidence_service.py`, `formats.py`, `search.py` | Inventory, source-located excerpts, SQLite FTS5 with in-memory BM25 fallback, revision records and PDF crops. |
-| `harness/mcp_gateway.py`, `tools.py` | Thirteen fixed model tools, searchable local catalogs, exact schemas, local argument validation and range-readable results. |
-| `harness/acceptance_runner.py`, `task_audit.py` | Per-format file reopening, observed input reads, independently recomputed workbook values, mutation controls, objective comparison and restoration. |
-| `harness/remote.py`, `task_runtime.py`, `write_policy.py` | Six concurrent evaluator requests, file transfer, producer-side log spooling, scratch-only shell workflow and optional kernel write enforcement. |
+| Test | Reference | Revised condition | Scope |
+|---|---:|---:|---|
+| False acceptance of labeled FAIL pairs | 7/15 | **0/15** | Development cases include two inadequate checkers |
+| False acceptance of invalid schedule variants | 16/28 | **0/28** | Four held-out projects with supplied contracts |
+| Correct final schedules | 3/5 | **5/5** | Scripted controller, identical proposals and independent grading |
+| Complete evidence in top three | 16/40 | **40/40** | FTS5 vs scoped traversal with supplied links |
+| Local Qwen strict answers | 0/10 direct | **0/10** graph | Real greedy CPU inference on synthetic inputs |
+| Parseable JSON with graph context | 1/10 | **10/10** | Separate development run with grammar, zero strict successes in either arm |
 
-The serve container keeps a private per-session directory below `/tmp/harness_state/`. The evaluator gives each task its own task container. That container keeps all harness intermediates below `/tmp/ple_scratch/`. Shell commands start in its `work/` directory. Binary deliverables are assembled there and published through `write_file(path, copy_from)`. On Linux kernels exposing Landlock ABI 3 or newer, model-issued shell processes and generated Python audits have kernel-enforced write access only to that work directory. The inventory records whether the kernel supports enforcement. On other kernels the shell relies on scratch working paths and the worker instructions. The model-facing file tools validate paths separately.
+The stronger checks needed more orchestration in the scripted workflow. The revised controller averaged 5 model requests against 4.4 for the original. Removing dependency links erased the graph's recall advantage. The live experiment shows why retrieval and parse rates alone cannot establish answer quality. The clean test run passed **52 tests** with **77.19% statement coverage** across the harness, evaluation modules and server. See the [ablations, times and uncertainty](docs/EXPERIMENTS.md) and [test evidence](evaluation/results/quality/).
 
-## How a candidate is accepted
+**Competition status.** The [manifest](submission.yaml) selects only Gemini 4 Neon. No official score, full live agent success, measured dollar saving or production deployment is claimed. The proxy checks and genuine public-dev export remain outstanding. This is experimental software. An engineering professional must review consequential decisions.
 
-1. Inventory project inputs, hash files and index text. Collect governing revisions, scoped amendments, entities, requirements and requested output paths. An unreadable file has a searchable extraction-failure record. A page without usable text is a candidate for a rendered drawing view.
-2. Write an early candidate, then generate `/tmp/ple_scratch/audit.py`. Its `check(files)` function receives a mapping from declared absolute output paths to the copies it must open. Every check returns an identifier, observed evidence and a tri-state verdict. Evidence, quantities and code editions come from this task’s source material.
-3. Reopen every declared output and check its native structure. For spreadsheets, compare formula mode, saved results and the checker’s independently calculated `recomputed[final_path]["Sheet!Cell"]`. Missing evidence yields UNKNOWN or FAIL. CAD parsing depends on the libraries in the task image. Project-specific tolerances, placements, connectivity and clearances are obligations of the generated checker.
-4. Run the checker on the originals and on pristine copies, then inject a defect into copies. A passing checker that also accepts the damaged copy cannot promote a candidate. The vault holds the serialized files, requirements, checks, objective, verifier hash and checksums. Candidate selection compares like-named physical objectives with matching units and directions.
-5. Give a new model context the original task, source index, selected source excerpts and reopened outputs. The review excludes the worker’s verdict. A confirmed finding needs a sourced resolution and a corresponding passing check. A malformed or empty verdict keeps the review unresolved. Optimization uses staged copies and the accepted verifier. A failed proposal leaves the incumbent in place.
-6. Finalize deterministically, reopen the chosen paths and report governing evidence, observed results, recorded checks and unresolved items. For a short smoke task the controller preserves the requested response after file QA.
+## Next experiments
 
-The checker can validate only the constraints it recovered. A single mutation is a test of checker sensitivity. A successful local audit cannot establish an official hidden gate or a leaderboard score. An IFC model without a usable task-side geometry library, an illegible drawing, or a missing edition of a governing standard may leave a material requirement unresolved.
+Blindly annotate unseen project files to measure requirement and revision extraction. Repeat matched full-agent trials under an approved isolation and cost budget. Compare citation completeness, rejection errors, latency and billed usage on independent task families. Quantify the cost of a separate planner before adding another model turn. [Limitations and safety](docs/LIMITATIONS.md)
 
-## Model selection, caching and budgets
+## Project history and attribution
 
-Use the `model_api` field for the competition model and keep service credentials in the evaluator. The program reads `MODEL_NAME`, `OPENAI_BASE_URL` and `OPENAI_API_KEY` at runtime. To compare models, change the manifest declaration to `google-cloud/claude-opus-5-5`, `google-cloud/gemini-4-hydrogen` or `google-cloud/gemini-3.8-flash`. A development-only OpenAI-compatible model uses the official kit’s local-model configuration. The model provider must implement streaming chat completions with tool calls.
+[Google's Apache-2.0 starter](https://github.com/google-research/ple/tree/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/sample_submissions) supplied the unmodified taskbridge.py and parts of the streaming assembly. The existing project introduced the controller, tools, evidence store, checker and rollback workflow. This branch adds evaluation, graph traversal, stronger acceptance invariants, tracing, tests and replay with Codex assistance. See the [initial audit and research sources](docs/INITIAL_AUDIT.md), [change inventory](docs/IMPLEMENTATION_STATUS.md), [interview guide](docs/INTERVIEW_PREPARATION.md) and [résumé evidence](docs/RESUME_EVIDENCE.md).
 
-Gemini gets the stable tool declarations and an append-only conversation within each epoch. The adapter retains provider-specific fields on their original tool-call entries. Claude gets ephemeral cache markers on its system message and newest eligible text block. A compaction starts an epoch from the original instruction, a validated snapshot of the task ledgers, outstanding checks and at most two intact tool exchanges. Cache hits depend on the endpoint. Each completed call reports its observed token counts to the evaluator.
-
-| Setting | Default | Effect |
-| --- | --- | --- |
-| `TASK_BUDGET_USD` | `9.50` | Estimated per-task model allowance. Additional calls stop at 92% of spend or when the remaining allowance cannot admit a reply. |
-| `ENABLE_AUTHORITY_LEDGER` | `true` | A1. Setting false disables revision/authority updates while retaining document IDs for retrieval. |
-| `ENABLE_MUTATION_AUDIT` | `true` | A2. Setting false skips the pristine-copy and corruption checks. |
-| `ENABLE_FRESH_AUDIT` | `true` | A3. Setting false skips the independent model call and its repair opportunity. |
-| `ADAPTIVE_EFFORT` | `true` | A4. Setting false requests high effort throughout supported calls. |
-| `PRIMARY_EFFORT` | `high` | Set to `xhigh` to request deeper Neon solve, audit and optimization turns. A targeted rejection downgrades the request to high and emits a log entry. |
-| `COMPACT_THRESHOLD_TOKENS` | `120000` | Start another context epoch at this reported input-token level. |
-| `MAX_OUTPUT_TOKENS` | `32000` | Desired generation ceiling, reduced when needed by the budget admission check. |
-| `PRICE_TABLE_JSON` | built-in planning rates | JSON keyed by the injected model name. Each entry has numeric `input`, `cached`, `output`, and `cache_write` rates in USD per million tokens. |
-| `LOCAL_SEND_EFFORT` | `false` | Opt-in effort parameter for custom development endpoints. |
-
-Replace planning rates with the applicable price sheet before comparing USD results. The ledger reserves text and image usage conservatively. If a stream starts and loses its final usage report, that attempt debits its reservation locally. Evaluator usage frames carry the counts actually observed. Billing outside the model call, including rubric judging, is outside this ledger.
-
-## Provenance and license
-
-The repository is licensed under Apache-2.0. The upstream transport and the streaming reply assembler originate from Google’s Apache-2.0 starter at commit `5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2`. The SHA-256 digest of the verbatim transport is `2f15766091ff1be44d58128d690177c7756c75e06650a46f706533e6b31b12a6`. [Upstream transport and sample submissions](https://github.com/google-research/ple/tree/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/sample_submissions)
+The repository carries the [Apache License 2.0](LICENSE). Optional Qwen weights and competition data are excluded and retain their own terms. Keep the entry private and follow the current competition sharing rules.

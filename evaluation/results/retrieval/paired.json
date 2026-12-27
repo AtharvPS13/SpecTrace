@@ -1,0 +1,50 @@
+{
+  "lexical to graph": {
+    "n": 40,
+    "wins": 24,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.6,
+    "bootstrap95": [
+      0.45,
+      0.75
+    ],
+    "mean_latency_delta_ms": 0.06017254400000001
+  },
+  "bm25 to graph": {
+    "n": 40,
+    "wins": 24,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.6,
+    "bootstrap95": [
+      0.45,
+      0.75
+    ],
+    "mean_latency_delta_ms": 0.087742946
+  },
+  "current to graph": {
+    "n": 40,
+    "wins": 24,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.6,
+    "bootstrap95": [
+      0.45,
+      0.75
+    ],
+    "mean_latency_delta_ms": 0.061831121
+  },
+  "drop_link to graph": {
+    "n": 40,
+    "wins": 24,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.6,
+    "bootstrap95": [
+      0.45,
+      0.75
+    ],
+    "mean_latency_delta_ms": 0.042457532000000006
+  }
+}

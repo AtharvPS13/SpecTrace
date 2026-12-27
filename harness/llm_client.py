@@ -95,6 +95,7 @@ class Model:
         self.name = os.environ["MODEL_NAME"]
         self.client = openai.AsyncOpenAI(max_retries=0, timeout=1500)
         self.budget = Ledger(self.name)
+        self.trace = None
         self.latencies = []
         self.unsupported = set()
         self.claude = "claude" in self.name.lower()
@@ -135,6 +136,8 @@ class Model:
             params["max_tokens" if self.claude else "max_completion_tokens"] = max_out
             if time.monotonic() >= deadline:
                 raise TimeoutError("phase deadline")
+            attempt_start = time.monotonic()
+            succeeded = False
             retry = False
             unknown_bill = False
             try:
@@ -173,6 +176,7 @@ class Model:
                 ids = [call["id"] for call in message.get("tool_calls", [])]
                 if any(not i for i in ids) or len(ids) != len(set(ids)):
                     raise IncompleteStream("tool call IDs absent or duplicated")
+                succeeded = True
                 return message
             except openai.BadRequestError as exc:
                 problem = str(exc).lower()
@@ -227,6 +231,22 @@ class Model:
                     writes,
                     estimated=estimated,
                 )
+                record = self.budget.records[-1]
+                record["source"] = (
+                    "reservation"
+                    if estimated
+                    else "provider"
+                    if u is not None
+                    else "unavailable"
+                )
+                if self.trace is not None:
+                    self.trace.record(
+                        phase,
+                        "model",
+                        "ok" if succeeded else "error",
+                        elapsed=time.monotonic() - attempt_start,
+                        usage=record,
+                    )
                 if not self.session.cancelled.is_set():
                     await self.session.usage(self.name, inp, out, min(inp, cached))
             if retry and attempt < 3:

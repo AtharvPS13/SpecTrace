@@ -1,0 +1,23 @@
+test_all_phases_blind_critic_and_final_incumbent ...
+ok
+test_cancel_during_live_model_request ... ok
+test_cancel_outstanding_request_returns_checkpoint_immediately ... ok
+test_claude_cache_and_forbidden_options ... ok
+test_concurrent_wire_request_cap ... ok
+test_excel_stale_numerical_cache_is_rejected ...
+ok
+test_incomplete_stream_and_targeted_effort_fallback ... ok
+test_large_paginated_mcp ... ok
+test_large_stdout_middle_recovery ... ok
+test_mcp_smoke_uses_returned_value ... ok
+test_model_families_and_low_budget ... ok
+test_mutation_rollback_and_vacuous_check ... ok
+test_parallel_gemini_signature_roundtrip ... ok
+test_pdf_tile_is_an_image_once_per_epoch ... ok
+test_smoke_exact_path_and_no_workdir_pollution ... ok
+test_unresolved_fresh_review_keeps_previous_output ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 11.277s
+
+OK

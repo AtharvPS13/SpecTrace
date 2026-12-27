@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
@@ -25,13 +26,66 @@ def digest(path):
     return h.hexdigest()
 
 
-def format_check(path, expected_ids=(), id_field=None):
+def check_table(rows, contract):
+    """Enforce optional source-derived bounds independently of the generated audit."""
+    fields = contract.get("columns", [])
+    if not isinstance(fields, list) or not set(fields) <= set(rows.fieldnames):
+        raise ValueError("missing required columns")
+    rules = contract.get("row_rules", {})
+    objective = contract.get("sum_column")
+    total = Decimal(0)
+
+    def number(value):
+        try:
+            x = Decimal(str(value))
+        except InvalidOperation as exc:
+            raise ValueError("invalid quantity") from exc
+        if not x.is_finite():
+            raise ValueError("non-finite quantity")
+        return x
+
+    observed = []
+    for row in rows:
+        if None in row or None in row.values():
+            raise ValueError("ragged row")
+        if contract.get("id_field"):
+            key = row[contract["id_field"]].strip()
+            if not key or key in observed:
+                raise ValueError("empty or duplicate entity")
+            observed.append(key)
+            for column, bounds in rules.get(key, {}).items():
+                value = row[column].strip()
+                if isinstance(bounds, dict):
+                    if not bounds or set(bounds) - {"min", "max", "integer"}:
+                        raise ValueError("unknown quantity constraint")
+                    x = number(value)
+                    if bounds.get("integer") and x != x.to_integral_value():
+                        raise ValueError(f"{key} {column} requires a whole number")
+                    if ("min" in bounds and x < number(bounds["min"])) or (
+                        "max" in bounds and x > number(bounds["max"])
+                    ):
+                        raise ValueError(f"{key} {column} outside allowed range")
+                elif value != str(bounds):
+                    raise ValueError(f"{key} incorrect {column}")
+        if objective:
+            total += number(row[objective])
+    if set(rules) - set(observed):
+        raise ValueError("required rows absent")
+    if objective and (
+        objective not in rows.fieldnames or not math.isfinite(float(total))
+    ):
+        raise ValueError("invalid objective column")
+    return observed, float(total) if objective else None
+
+
+def format_check(path, expected_ids=(), id_field=None, contract=None):
     p = Path(path)
     if not p.is_file() or p.is_symlink() or not p.stat().st_size:
         raise ValueError("missing, symlinked or empty output")
     ext = p.suffix.lower()
     observed = []
     formula_cache = {}
+    table_sum = None
     if ext in {".xlsx", ".xlsm"}:
         import openpyxl
 
@@ -95,11 +149,11 @@ def format_check(path, expected_ids=(), id_field=None):
             rows = csv.DictReader(f, delimiter="\t" if ext == ".tsv" else ",")
             if not rows.fieldnames or len(set(rows.fieldnames)) != len(rows.fieldnames):
                 raise ValueError("missing or duplicate headers")
-            for row in rows:
-                if None in row or None in row.values():
-                    raise ValueError("ragged row")
-                if id_field:
-                    observed.append(str(row[id_field]))
+            if (id_field and id_field not in rows.fieldnames) or not all(
+                h.strip() for h in rows.fieldnames
+            ):
+                raise ValueError("missing identifier or blank header")
+            observed, table_sum = check_table(rows, contract or {"id_field": id_field})
     elif ext == ".json":
         with p.open() as f:
 
@@ -148,6 +202,7 @@ def format_check(path, expected_ids=(), id_field=None):
         "bytes": p.stat().st_size,
         "sha256": digest(p),
         "_formula_cache": formula_cache,
+        "_table_sum": table_sum,
     }
 
 
@@ -219,9 +274,11 @@ def evaluate(scratch, mapping, required, timeout):
     objective = r.get("objective")
     if objective is not None and not (
         isinstance(objective, dict)
-        and objective.get("direction") in {"min", "max"}
-        and objective.get("name")
-        and objective.get("unit")
+        and objective.get("direction") in ("min", "max")
+        and isinstance(objective.get("name"), str)
+        and objective["name"].strip()
+        and isinstance(objective.get("unit"), str)
+        and objective["unit"].strip()
         and type(objective.get("value")) in (float, int)
         and math.isfinite(objective["value"])
     ):
@@ -243,6 +300,8 @@ def evaluate(scratch, mapping, required, timeout):
         )
     ):
         return {"verdict": "UNKNOWN", "reason": "missing or malformed check evidence"}
+    if len({c["id"] for c in checks}) != len(checks):
+        return {"verdict": "UNKNOWN", "reason": "duplicate check identifiers"}
     result = dict(
         checks=checks, objective=r.get("objective"), recomputed=r.get("recomputed", {})
     )
@@ -272,29 +331,56 @@ def mutation(scratch, mapping, required, timeout):
         control = evaluate(scratch, copies, required, timeout)
         if control["verdict"] != "PASS":
             raise ValueError("intact mutation control did not pass on the copied paths")
-        victim = next(
-            (p for p in copies.values() if p.lower().endswith((".csv", ".tsv"))),
-            next(iter(copies.values())),
-        )
-        p = Path(victim)
-        if p.suffix.lower() in (".csv", ".tsv"):
-            with p.open(newline="", encoding="utf-8-sig") as f:
-                rows = list(
-                    csv.reader(f, delimiter="\t" if p.suffix.lower() == ".tsv" else ",")
-                )
-            if len(rows) > 1:
-                with p.open("w", newline="") as f:
-                    csv.writer(
-                        f, delimiter="\t" if p.suffix.lower() == ".tsv" else ","
-                    ).writerows(rows[:-1])
-            else:
+        probes = []
+        for key, victim in copies.items():
+            p = Path(victim)
+            if p.suffix.lower() in (".csv", ".tsv"):
+                sep = "\t" if p.suffix.lower() == ".tsv" else ","
+                with p.open(newline="", encoding="utf-8-sig") as f:
+                    rows = list(csv.reader(f, delimiter=sep))
+                if len(rows) > 1:
+                    probes.append((key, "missing row", rows[:-1], sep))
+                    for col, title in enumerate(rows[0]):
+                        if title.casefold() in {"quantity", "qty", "count"} and all(
+                            v[col].strip().isdigit() and int(v[col]) > 0
+                            for v in rows[1:]
+                        ):
+                            changed = [r.copy() for r in rows]
+                            changed[1][col] = "-1"
+                            probes.append((key, "negative count", changed, sep))
+                            break
+                    continue
+            probes.append((key, "missing file", None, None))
+        # Bound subprocess cost. Every probe starts from an intact copy.
+        tested = []
+        for key, label, rows, sep in probes[:3]:
+            p = Path(copies[key])
+            if rows is None:
                 p.unlink()
-        else:
-            p.unlink()
-        outcome = evaluate(scratch, copies, required, timeout)
-        if outcome.get("reason", "").startswith("unread files"):
-            raise ValueError("mutant rejection lacks a substantive failed check")
-        return outcome
+            else:
+                with p.open("w", newline="") as f:
+                    csv.writer(f, delimiter=sep).writerows(rows)
+            outcome = evaluate(scratch, copies, required, timeout)
+            tested.append({"fault": label, "verdict": outcome["verdict"]})
+            if outcome["verdict"] != "FAIL":
+                return {**outcome, "mutations": tested}
+            shutil.copy2(mapping[key], p)
+        return {"verdict": "FAIL", "mutations": tested}
+
+
+def publish(source, target, checksum):
+    """Replace one file atomically on the destination filesystem."""
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
+        staged = Path(tmp.name)
+    try:
+        shutil.copy2(source, staged)
+        if digest(staged) != checksum:
+            raise ValueError("staged checksum mismatch")
+        staged.replace(target)
+    finally:
+        staged.unlink(missing_ok=True)
 
 
 def operate(scratch, a):
@@ -310,8 +396,13 @@ def operate(scratch, a):
                 source = Path(prior["folder"]) / meta["slot"]
                 if digest(source) != meta["sha256"]:
                     raise ValueError("incumbent checksum mismatch")
-                if not Path(key).is_file() or digest(key) != meta["sha256"]:
-                    shutil.copy2(source, key)
+            for key, meta in prior["files"].items():
+                if (
+                    Path(key).is_symlink()
+                    or not Path(key).is_file()
+                    or digest(key) != meta["sha256"]
+                ):
+                    publish(Path(prior["folder"]) / meta["slot"], key, meta["sha256"])
         return {"incumbent": prior}
     if action == "stage":
         if not prior:
@@ -336,12 +427,30 @@ def operate(scratch, a):
             "verdict": "FAIL",
             "reason": "candidate removed an accepted requirement",
         }
+    if prior and action == "promote":
+        if not a.get("mapping"):
+            return {
+                "verdict": "FAIL",
+                "reason": "replacement requires a staged candidate",
+            }
+        for kind in ("contracts", "requirements"):
+            previous = prior.get(kind, {})
+            current = files if kind == "contracts" else a.get(kind, {})
+            if any(current.get(k) != v for k, v in previous.items()):
+                return {"verdict": "FAIL", "reason": "changed accepted " + kind}
     metadata = {}
+    totals = {}
     for key, path in mapping.items():
         try:
             metadata[key] = format_check(
-                path, files[key].get("expected_ids", []), files[key].get("id_field")
+                path,
+                files[key].get("expected_ids", []),
+                files[key].get("id_field"),
+                files[key],
             )
+            amount = metadata[key].pop("_table_sum")
+            if amount is not None:
+                totals[key] = amount
         except (
             Exception
         ) as exc:  # Format-specific parsers may reject malformed documents.
@@ -358,6 +467,18 @@ def operate(scratch, a):
     try:
         report = evaluate(scratch, mapping, a["required"], a["timeout"])
         expected = report.pop("recomputed", {})
+        if totals and report["verdict"] == "PASS":
+            objective = report.get("objective")
+            if not objective or not math.isclose(
+                math.fsum(totals.values()),
+                objective["value"],
+                rel_tol=1e-10,
+                abs_tol=1e-10,
+            ):
+                return {
+                    "verdict": "FAIL",
+                    "reason": "reported objective disagrees with serialized total",
+                }
         if report["verdict"] == "PASS":
             for key, values in caches.items():
                 for cell, cached in values.items():
@@ -377,7 +498,7 @@ def operate(scratch, a):
                         math.isclose(rebuilt, cached, rel_tol=1e-8, abs_tol=1e-10)
                         if type(rebuilt) in (int, float)
                         and type(cached) in (int, float)
-                        else rebuilt == cached
+                        else type(rebuilt) is type(cached) and rebuilt == cached
                     )
                     if not matches:
                         report = {
@@ -396,11 +517,7 @@ def operate(scratch, a):
             }
         if report["verdict"] == "PASS" and a["mutate"]:
             mutant = mutation(scratch, mapping, a["required"], a["timeout"])
-            if (
-                mutant.get("verdict") == "UNKNOWN"
-                and not mutant.get("checks")
-                and "FileNotFoundError" not in mutant.get("reason", "")
-            ):
+            if mutant["verdict"] == "UNKNOWN":
                 report = {
                     "verdict": "UNKNOWN",
                     "reason": "mutated-file evaluation was inconclusive",
@@ -410,7 +527,15 @@ def operate(scratch, a):
                     "verdict": "FAIL",
                     "reason": "generated audit accepted an intentionally corrupted deliverable",
                 }
-    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+            report["mutations"] = mutant["mutations"]
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        ArithmeticError,
+        subprocess.TimeoutExpired,
+    ) as exc:
         report = {"verdict": "UNKNOWN", "reason": str(exc)}
     (scratch / "checks.json").write_text(json.dumps(report))
     if report["verdict"] != "PASS" or action != "promote":
@@ -433,7 +558,7 @@ def operate(scratch, a):
         ):
             return {"verdict": "UNKNOWN", "reason": "objective incomparable"}
         direction = new["direction"]
-        if direction not in {"min", "max"} or not all(
+        if direction not in ("min", "max") or not all(
             isinstance(v, (int, float)) and math.isfinite(v)
             for v in (old.get("value"), new.get("value"))
         ):
@@ -453,11 +578,15 @@ def operate(scratch, a):
     for i, (key, path) in enumerate(mapping.items()):
         slot = str(i) + "_" + Path(key).name
         shutil.copy2(path, folder / slot)
+        if digest(folder / slot) != metadata[key]["sha256"]:
+            return {"verdict": "FAIL", "reason": "snapshot changed after audit"}
         metadata[key]["slot"] = slot
     manifest = dict(
         audit_sha256=digest(scratch / "audit.py"),
         files=metadata,
         required=a["required"],
+        contracts=files,
+        requirements=a.get("requirements", {}),
         checks=report["checks"],
         objective=report.get("objective"),
         folder=str(folder),
@@ -466,8 +595,8 @@ def operate(scratch, a):
     if a.get("mapping"):
         try:
             for key, meta in metadata.items():
-                shutil.copy2(folder / meta["slot"], key)
-        except OSError:
+                publish(folder / meta["slot"], key, meta["sha256"])
+        except (OSError, ValueError):
             if prior:
                 operate(scratch, {"action": "restore", "files": {}})
             raise

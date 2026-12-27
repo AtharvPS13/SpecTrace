@@ -1,0 +1,14 @@
+{
+  "graph to constrained": {
+    "n": 10,
+    "wins": 0,
+    "losses": 0,
+    "ties": 10,
+    "delta": 0.0,
+    "bootstrap95": [
+      0.0,
+      0.0
+    ],
+    "mean_latency_delta_ms": -6970.106391700005
+  }
+}
