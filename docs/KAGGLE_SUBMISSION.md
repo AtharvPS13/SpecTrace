@@ -46,7 +46,7 @@ uv run python -m kit artifacts ../ple
 
 Review outputs and provenance before committing the complete export with its harness. Repeat kit check on the clean commit and require the actual “ready to submit” message. Confirm model selection, digest, final SHA, app access and writeup figures. No command here submits to Kaggle.
 
-## Checks executed on this branch
+## Checks executed for the evaluation and reliability update
 
 | Check | Observed outcome |
 |---|---|

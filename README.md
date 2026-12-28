@@ -75,7 +75,7 @@ ruff check .
 mypy
 ```
 
-For the historical comparison, use a checkout containing commit `dce1dec` or clone the supplied Git bundle with `git clone -b feature/agent-evaluation-and-reliability ple-history.bundle ple`. From an extracted ZIP add `--skip-original` to each of the next three commands. The archived [results](evaluation/results/) include the original baseline.
+The three historical comparisons below read the original implementation from commit `dce1dec`. A full clone of `main` includes that history. To work offline, clone the supplied Git bundle with `git clone -b main ple-history.bundle ple` before setup. From an extracted ZIP, add `--skip-original` to each command. The archived [results](evaluation/results/) include the original baseline.
 
 ```bash
 python -m evaluation verification --out runs/verification
@@ -121,6 +121,6 @@ Blindly annotate unseen project files to measure requirement and revision extrac
 
 ## Project history and attribution
 
-[Google's Apache-2.0 starter](https://github.com/google-research/ple/tree/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/sample_submissions) supplied the unmodified taskbridge.py and parts of the streaming assembly. The existing project introduced the controller, tools, evidence store, checker and rollback workflow. This branch adds evaluation, graph traversal, stronger acceptance invariants, tracing, tests and replay with Codex assistance. See the [initial audit and research sources](docs/INITIAL_AUDIT.md), [change inventory](docs/IMPLEMENTATION_STATUS.md), [interview guide](docs/INTERVIEW_PREPARATION.md) and [résumé evidence](docs/RESUME_EVIDENCE.md).
+[Google's Apache-2.0 starter](https://github.com/google-research/ple/tree/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/sample_submissions) supplied the unmodified taskbridge.py and parts of the streaming assembly. The original project introduced the controller, tools, evidence store, checker and rollback workflow. The evaluation and reliability update added graph traversal, stronger acceptance checks, tracing, benchmarks, tests and replay with Codex assistance. See the [initial audit and research sources](docs/INITIAL_AUDIT.md), [change inventory](docs/IMPLEMENTATION_STATUS.md), [interview guide](docs/INTERVIEW_PREPARATION.md) and [résumé evidence](docs/RESUME_EVIDENCE.md).
 
 The repository carries the [Apache License 2.0](LICENSE). Optional Qwen weights and competition data are excluded and retain their own terms. Keep the entry private and follow the current competition sharing rules.

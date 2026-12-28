@@ -13,7 +13,7 @@ python -m evaluation.compare runs/agents original proposed
 python -m evaluation official --kit ../google-ple --action validate
 ```
 
-The original baseline reads commit `dce1dec042cb3bb257c14f901a722c5ec8a11528` via Git. For an extracted source ZIP, append `--skip-original` to verification, schedules and workflow or restore history from the supplied bundle. The original results remain in evaluation/results/. Use an unmodified trusted checkout. The historical peer unpacks only this exact commit into a temporary directory. It runs Python programs and loopback fixtures.
+The original baseline reads commit `dce1dec042cb3bb257c14f901a722c5ec8a11528` via Git. A full clone of `main` includes this revision. Run `git cat-file -e 'dce1dec^{commit}'` to check that it is available. For an extracted source ZIP, append `--skip-original` to verification, schedules and workflow or restore history from the supplied bundle. The original results remain in evaluation/results/. Use an unmodified trusted checkout. The historical peer unpacks only this exact commit into a temporary directory. It runs Python programs and loopback fixtures.
 
 **Live, local only.** This runner accepts a Qwen ChatML GGUF on disk and performs genuine greedy CPU decoding. It never evaluates generated code. Downloading the Apache-2.0 weights and installing the optional binding need network access once. The pinned C++ binding may require a compiler and several minutes to build.
 

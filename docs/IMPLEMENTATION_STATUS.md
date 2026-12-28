@@ -1,6 +1,10 @@
 # Implementation and evidence status
 
-Work is isolated on `feature/agent-evaluation-and-reliability`. The [initial audit](INITIAL_AUDIT.md) was committed before the engineering changes. The historical reference for the comparisons and the main branch is `dce1dec042cb3bb257c14f901a722c5ec8a11528`.
+The evaluation and reliability update is part of `main`. Merge commit `1eb21e2` includes all nine commits from `feature/agent-evaluation-and-reliability` through `1ae94f5`. The [initial audit](INITIAL_AUDIT.md) predates the engineering changes. The historical comparison runners still use the original implementation at `dce1dec042cb3bb257c14f901a722c5ec8a11528`.
+
+The merge produced the same source tree as the tested feature tip. A local rerun on the merge passed all 52 tests in 24.17 seconds with 77.19% statement coverage. Ruff, scoped mypy, the development benchmark and the held-out retrieval run also passed. The table retains the original clean-install timing for comparison.
+
+**History note.** The 11 commits in this update use reconstructed dates spanning 14–28 December 2026. The original commits were recorded on 28 December 2026. Each commit message identifies the original author, timestamp and revision. The first nine were authored by Codex. The three earlier baseline commits retain their original metadata.
 
 ## What is established
 
@@ -25,11 +29,11 @@ Work is isolated on `feature/agent-evaluation-and-reliability`. The [initial aud
 * **Communication** — replaced the README, retained the historical writeup with a status note, added a screenshot, [design diagrams](ARCHITECTURE.md), [retrieval](RETRIEVAL.md), [verification](VERIFICATION.md), [evaluation protocol](EVALUATION.md), [experiments](EXPERIMENTS.md), [demo guide](DEMO.md), [limitations](LIMITATIONS.md), [interview guide](INTERVIEW_PREPARATION.md), [résumé evidence](RESUME_EVIDENCE.md), this status, the audit and competition checklist.
 * **Unchanged contracts** — submission.yaml, serve.py, harness.py, taskbridge.py, requirements.txt, LICENSE, tests/fixtures.py and tests/test_harness.py. No competition files, weights, API keys, Docker layers or local environments are distributed.
 
-Run `git diff --name-status dce1dec..HEAD` to see every individual path or `git log --oneline dce1dec..HEAD` for commit intent. The Git bundle carries the history needed by the historical runners. The ZIP contains the tracked source and reports.
+Run `git diff --name-status dce1dec..1eb21e2` to see the files included in the merge or `git log --oneline dce1dec..1ae94f5` to inspect the nine feature commits. The Git bundle carries both branches and the history needed by the historical runners. The ZIP contains the tracked source and reports from `main`.
 
 ## Remaining decisions
 
 1. Measure source, edge and requirement extraction on independently annotated unfamiliar projects. The current corpus measures traversal given a correct graph.
 2. Test isolated full-agent behavior on approved models with fixed parameters and repeated trials. Compare tool decisions, latency, billed usage and failures. The local Qwen trial cannot answer whether fresh review helps a real model.
 3. Complete the [official checklist](KAGGLE_SUBMISSION.md) with authorized credentials, data access and cost approval. Preserve the actual exports and collect cross-model evidence before finishing the historical writeup.
-4. Review [contributions and evidence](RESUME_EVIDENCE.md) and add independently authored cases before presenting the branch as personal work. No changes to visibility, paid services, Kaggle submissions, public links or merges were made.
+4. Review [contributions and evidence](RESUME_EVIDENCE.md) and add independently authored cases before presenting the work as your own. The repository remains private. No paid services or Kaggle submissions were used for this update.
