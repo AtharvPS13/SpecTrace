@@ -29,11 +29,32 @@ class Acceptance:
             path = entity.get("deliverable")
             if path in files and files[path].get("id_field"):
                 files[path].setdefault("expected_ids", []).append(entity["id"])
+                if entity.get("fields"):
+                    files[path].setdefault("row_rules", {})[entity["id"]] = entity[
+                        "fields"
+                    ]
+        requirements = {
+            k: {field: v for field, v in row.items() if field != "status"}
+            for k, row in rows["requirements"].items()
+        }
+        if action != "format":
+            for row in requirements.values():
+                source = rows["sources"].get(row.get("source"), {})
+                if source.get("status") in {"superseded", "excluded"} or row.get(
+                    "conflict"
+                ):
+                    self.last = {
+                        "verdict": "UNKNOWN",
+                        "reason": "resolve conflicting or non-governing requirement "
+                        + row["id"],
+                    }
+                    return self.last
         prior_ids = (self.incumbent or {}).get("required", [])
         report = await self.remote.operation(
             "accept",
             action=action,
             files=files,
+            requirements=requirements,
             mapping=self.mapping,
             required=list(
                 dict.fromkeys([*rows["requirements"], *prior_ids, *extra_required])
@@ -91,6 +112,8 @@ class Acceptance:
             if self.review_status == "UNKNOWN"
             else self.last.get("verdict", "UNKNOWN")
         )
+        if qa and qa["verdict"] != "PASS":
+            verdict = qa["verdict"]
         parts.append(
             f"The recorded acceptance verdict is {verdict}. The requirement register contains {len(rows['requirements'])} entries. Reopened-file evidence supports {len(set(rows['requirements']) & passed)} of these entries."
         )
