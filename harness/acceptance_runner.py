@@ -5,6 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 from .remote import Remote
+from .graph import EvidenceGraph
 
 
 class Acceptance:
@@ -38,6 +39,12 @@ class Acceptance:
             for k, row in rows["requirements"].items()
         }
         if action != "format":
+            if EvidenceGraph(rows).conflicts():
+                self.last = {
+                    "verdict": "UNKNOWN",
+                    "reason": "conflicting exact requirements",
+                }
+                return self.last
             for row in requirements.values():
                 source = rows["sources"].get(row.get("source"), {})
                 if source.get("status") in {"superseded", "excluded"} or row.get(

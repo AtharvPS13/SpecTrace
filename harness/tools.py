@@ -63,8 +63,12 @@ TOOLS = [
     ),
     tool(
         "evidence_search",
-        "Search source chunks by ID or term. Empty query browses. Use next cursor.",
-        {"query": {"type": "string"}, "cursor": NONNEGATIVE_INDEX},
+        "Search source chunks. Graph mode follows scoped links on page one. Use lexical for unfiltered history or paging. Empty query browses.",
+        {
+            "query": {"type": "string"},
+            "cursor": NONNEGATIVE_INDEX,
+            "mode": {"enum": ["lexical", "current", "graph"]},
+        },
     ),
     tool(
         "evidence_read",
