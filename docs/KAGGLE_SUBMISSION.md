@@ -51,6 +51,7 @@ Review outputs and provenance before committing the complete export with its har
 | Check | Observed outcome |
 |---|---|
 | Official kit validate and models | Entry ple-evidence-engineer parsed successfully. Google Cloud Gemini 4 Neon is listed. Egress is none |
+| File stage invoked separately | Google’s Checker._files with build.stage passed all 125 files on a clean commit. This checks Git state, file structure and the kit’s key patterns. The full checker still requires credentials |
 | Official kit artifacts | [Machine-readable report](../evaluation/results/quality/kit-artifacts.json) returned accepted=false, absent=true, 0 OK and 29 missing. No substitute exports were created |
 | Official kit check --cancel-test and check --no-smoke | Both passed manifest parsing then stopped at the model stage because MODEL_PROXY_URL and MODEL_PROXY_KEY were absent. The official server, cancellation, MCP and model smoke stages did not run |
 | Unmodified kit build | The default Docker build first failed fetching Debian packages. With the host proxy configured, curl rejected the cloud proxy certificate while installing the toolchain. This environment did not complete an unmodified kit build |

@@ -1,6 +1,6 @@
 # What changed and what failed
 
-All measurements below used synthetic projects on Linux. The [run contract](EVALUATION.md) defines the metrics, seeds, splits and commands. Each linked results folder contains configuration, JSONL observations, flat CSVs, a report and paired comparisons. The historical reference is this project's `dce1dec`. Google's bare starter is a different system.
+All measurements below used synthetic projects on Linux. The [run contract](EVALUATION.md) defines the metrics, seeds, splits and commands. The seven experiments contain 598 trial records across all variants. The JSONL, flat CSV row counts, summary metrics and paired comparisons were reconciled offline. Each linked results folder contains configuration, JSONL observations, flat CSVs, a report and paired comparisons. The historical reference is this project's `dce1dec`. Google's bare starter is a different system.
 
 **The strongest result concerns file acceptance.** The original verifier accepted a wrong unit and a positive but inadequate count. Reopening the CSV against supplied field constraints blocked both. A correct final file can still have a weak checker. The experiments separate those outcomes.
 

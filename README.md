@@ -62,7 +62,7 @@ The runtime uses the OpenAI-compatible streaming client, websockets, SQLite, jso
 
 ### Linux and Windows with WSL2
 
-On Windows install WSL2 with Ubuntu, open its shell and keep the checkout under the Linux home directory. Use a trusted private checkout or extract the ZIP. With Git, tar and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run from the project root.
+On Windows, run `wsl --install -d Ubuntu` from an administrator PowerShell if needed. Restart when prompted, open Ubuntu and keep the checkout under the Linux home directory. Use a trusted private checkout or extract the ZIP. With Git, tar and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run from the project root.
 
 ```bash
 uv venv --python 3.12 .venv
