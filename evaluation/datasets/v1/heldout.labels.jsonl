@@ -1,0 +1,40 @@
+{"id": "ENG-021", "relevant": ["D0520"], "unit": "m", "value": 125}
+{"id": "ENG-022", "relevant": ["D0700"], "unit": "status", "value": "VALID"}
+{"id": "ENG-023", "relevant": ["D0883", "D0575"], "unit": "status", "value": "YES"}
+{"id": "ENG-024", "relevant": ["D0688"], "unit": "h", "value": 1250}
+{"id": "ENG-025", "relevant": ["D0577", "D0643"], "unit": "kPa", "value": 369}
+{"id": "ENG-026", "relevant": ["D0160", "D0152"], "unit": "ea", "value": {"AHU27": 8, "DMP27": 9, "FAN27": 2, "VAV27": 7, "VLV27": 10}}
+{"id": "ENG-027", "relevant": ["D0167", "D0515"], "unit": "W", "value": 248}
+{"id": "ENG-028", "relevant": ["D0489", "D0998", "D0509"], "unit": "W", "value": 68000}
+{"id": "ENG-029", "relevant": ["D0409"], "unit": "kPa", "value": 144}
+{"id": "ENG-030", "relevant": ["D0620", "D0705"], "unit": "tag", "value": "STD"}
+{"id": "ENG-031", "relevant": ["D0475"], "unit": "m", "value": 120}
+{"id": "ENG-032", "relevant": ["D0847"], "unit": "status", "value": "STALE"}
+{"id": "ENG-033", "relevant": ["D0511", "D0418"], "unit": "status", "value": "NO"}
+{"id": "ENG-034", "relevant": ["D0674"], "unit": "h", "value": 1000}
+{"id": "ENG-035", "relevant": ["D0204", "D0953"], "unit": "kPa", "value": 240}
+{"id": "ENG-036", "relevant": ["D0959", "D0793"], "unit": "ea", "value": {"AHU29": 6, "FAN29": 2, "VAV29": 5}}
+{"id": "ENG-037", "relevant": ["D0818", "D0473"], "unit": "W", "value": 108}
+{"id": "ENG-038", "relevant": ["D0934", "D0543", "D0927"], "unit": "W", "value": 134400}
+{"id": "ENG-039", "relevant": ["D0985"], "unit": "kPa", "value": "UNKNOWN"}
+{"id": "ENG-040", "relevant": ["D0367", "D0518"], "unit": "tag", "value": "STD"}
+{"id": "ENG-041", "relevant": ["D0601"], "unit": "m", "value": 100}
+{"id": "ENG-042", "relevant": ["D0428"], "unit": "status", "value": "VALID"}
+{"id": "ENG-043", "relevant": ["D0411", "D0496"], "unit": "status", "value": "YES"}
+{"id": "ENG-044", "relevant": ["D0297"], "unit": "h", "value": 2250}
+{"id": "ENG-045", "relevant": ["D0392", "D0263"], "unit": "kPa", "value": "UNKNOWN"}
+{"id": "ENG-046", "relevant": ["D0275", "D0633"], "unit": "ea", "value": {"AHU23": 9, "DMP23": 10, "FAN23": 2, "VAV23": 9}}
+{"id": "ENG-047", "relevant": ["D0637", "D0860"], "unit": "W", "value": 84}
+{"id": "ENG-048", "relevant": ["D0624", "D0971", "D0747"], "unit": "W", "value": 76500}
+{"id": "ENG-049", "relevant": ["D0514"], "unit": "kPa", "value": "UNKNOWN"}
+{"id": "ENG-050", "relevant": ["D0532", "D0426"], "unit": "tag", "value": "STD"}
+{"id": "ENG-051", "relevant": ["D0103"], "unit": "m", "value": 141}
+{"id": "ENG-052", "relevant": ["D0212"], "unit": "status", "value": "STALE"}
+{"id": "ENG-053", "relevant": ["D0622", "D0114"], "unit": "status", "value": "NO"}
+{"id": "ENG-054", "relevant": ["D0568"], "unit": "h", "value": 2000}
+{"id": "ENG-055", "relevant": ["D0320", "D0380"], "unit": "kPa", "value": 345}
+{"id": "ENG-056", "relevant": ["D0302", "D0306"], "unit": "ea", "value": {"AHU38": 6, "DMP38": 7, "FAN38": 2, "VAV38": 7, "VLV38": 10}}
+{"id": "ENG-057", "relevant": ["D0497", "D0607"], "unit": "W", "value": 133}
+{"id": "ENG-058", "relevant": ["D0606", "D0295", "D0816"], "unit": "W", "value": 67200}
+{"id": "ENG-059", "relevant": ["D0114"], "unit": "kPa", "value": "UNKNOWN"}
+{"id": "ENG-060", "relevant": ["D0518", "D0423"], "unit": "tag", "value": "PRO"}

@@ -4,3 +4,9 @@ __pycache__/
 .env
 .pytest_cache/
 .ruff_cache/
+.coverage*
+htmlcov/
+.mypy_cache/
+*.env
+*.gguf
+runs/
