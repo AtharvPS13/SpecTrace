@@ -14,16 +14,17 @@ Reviewed the [competition](https://www.kaggle.com/competitions/physical-engineer
 
 ## Public validation
 
-Use sibling directories named google-ple and ple. Run inside the Linux filesystem on WSL2 or Linux. Source ZIPs require a local Git commit or restoration from the Git bundle first.
+Use sibling directories named `google-ple` and `SpecTrace` on Linux or WSL2. Start in the parent directory. Skip the first clone command if you already have a [SpecTrace checkout](https://github.com/AtharvPS13/SpecTrace). The manifest keeps the original competition entry ID `ple-evidence-engineer`.
 
 ```bash
+git clone https://github.com/AtharvPS13/SpecTrace.git SpecTrace
 git clone https://github.com/google-research/ple.git google-ple
 git -C google-ple checkout 40357c967e22240509792623c54ffd4a61e044d3
 cd google-ple
-uv run python -m kit validate ../ple
+uv run python -m kit validate ../SpecTrace
 uv run python -m kit models
-uv run python -m kit artifacts ../ple --json
-uv run python -m kit build ../ple
+uv run python -m kit artifacts ../SpecTrace --json
+uv run python -m kit build ../SpecTrace
 ```
 
 The committed experiment reports under evaluation/results/ are synthetic. Only `eval/run.py` writes a genuine unpacked artifacts/ tree, including manifest.json and task files. Preserve it byte-for-byte. Limits include 512 MiB and 10,000 files overall, 256 MiB and 2,000 files per task, 95 MiB per deliverable and 1 GiB repository including history. Avoid symlinks and Git LFS. The kit refuses absent or entirely unusable artifacts. It can warn about missing tasks or digest mismatches. Never read committed artifacts from the harness. Preserve the exporter-generated .gitattributes.
@@ -37,11 +38,11 @@ After separate approval, accept the Hugging Face dataset terms and set a read to
 ```bash
 # Requires prior authorization for compute and any inference costs.
 uv tool install harbor==0.20.0 --with websockets
-uv run python -m kit check ../ple --env-file local.env --cancel-test
-uv run python eval/run.py ../ple --env-file local.env --trials 1 --no-export --tasks engineers-estimate-check
+uv run python -m kit check ../SpecTrace --env-file local.env --cancel-test
+uv run python eval/run.py ../SpecTrace --env-file local.env --trials 1 --no-export --tasks engineers-estimate-check
 # Only after freezing code and approving generation of real dev outputs
-uv run python eval/run.py ../ple --env-file local.env --trials 1
-uv run python -m kit artifacts ../ple
+uv run python eval/run.py ../SpecTrace --env-file local.env --trials 1
+uv run python -m kit artifacts ../SpecTrace
 ```
 
 Review outputs and provenance before committing the complete export with its harness. Repeat kit check on the clean commit and require the actual “ready to submit” message. Confirm model selection, digest, final SHA, app access and writeup figures. No command here submits to Kaggle.

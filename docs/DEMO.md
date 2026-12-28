@@ -1,6 +1,6 @@
-# Six steps through a failed optimization
+# SpecTrace demo · Six steps through a failed optimization
 
-Open `demo/index.html` in a browser. The HTML contains all CSS, JavaScript and recorded data. No key, model, Docker, network or Python is needed for playback. If file URLs are disabled, run `python -m http.server 8766 --bind 127.0.0.1 --directory demo` and visit http://127.0.0.1:8766/. Serve only this folder.
+[Download SpecTrace](https://github.com/AtharvPS13/SpecTrace/archive/refs/heads/main.zip), extract the ZIP and open [demo/index.html](../demo/index.html) locally in a browser. The HTML contains all CSS, JavaScript and recorded data. No key, model, Docker, network or Python is needed for playback. If file URLs are disabled, run `python -m http.server 8766 --bind 127.0.0.1 --directory demo` and visit http://127.0.0.1:8766/. Serve only this folder.
 
 Select **Missing valve · CH-04**. Review the issue C register and annex in Evidence. The Requirements tab shows the minimum schedule.
 

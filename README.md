@@ -22,7 +22,7 @@ The retrieval and schedule tests used supplied project metadata. The Qwen benchm
 
 ## Try the offline demo
 
-Download the repository and open [demo/index.html](demo/index.html) in a browser. The demo replays five scripted scenarios without Docker, an API key or a network connection. If your browser blocks local files, run the following from the project root and visit [localhost](http://127.0.0.1:8766/).
+[Download SpecTrace](https://github.com/AtharvPS13/SpecTrace/archive/refs/heads/main.zip), extract the ZIP and open [demo/index.html](demo/index.html) in a browser. The demo replays five scripted scenarios without Docker, an API key or a network connection. If your browser blocks local files, run the following from the project root and visit [localhost](http://127.0.0.1:8766/).
 
 ```bash
 python -m http.server 8766 --bind 127.0.0.1 --directory demo
@@ -86,7 +86,14 @@ The [experiment report](docs/EXPERIMENTS.md) includes ablations, latency, uncert
 
 ### Linux and Windows with WSL2
 
-On Windows, run `wsl --install -d Ubuntu` from an administrator PowerShell if needed. Restart when prompted, open Ubuntu and keep the checkout under the Linux home directory. Use a trusted private checkout or extract the ZIP. With Git, tar and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run from the project root.
+On Windows, run `wsl --install -d Ubuntu` from an administrator PowerShell if needed. Restart when prompted, open Ubuntu and keep the checkout under the Linux home directory. With Git, tar and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, clone [SpecTrace](https://github.com/AtharvPS13/SpecTrace) and enter the project folder.
+
+```bash
+git clone https://github.com/AtharvPS13/SpecTrace.git
+cd SpecTrace
+```
+
+If you downloaded the ZIP, open the extracted `SpecTrace-main` folder instead. Run the following commands from the project root.
 
 ```bash
 uv venv --python 3.12 .venv
@@ -99,7 +106,7 @@ ruff check .
 mypy
 ```
 
-The three historical comparisons below read the original implementation from commit `dce1dec`. A full clone of `main` includes that history. To work offline, clone the supplied Git bundle with `git clone -b main ple-history.bundle ple` before setup. From an extracted ZIP, add `--skip-original` to each command. The archived [results](evaluation/results/) include the original baseline.
+The three historical comparisons below read the original implementation from commit `dce1dec`. A full clone of `main` includes that history. If you have the offline bundle, use `git clone -b main SpecTrace-history.bundle SpecTrace` before setup. From an extracted ZIP, add `--skip-original` to each command. The archived [results](evaluation/results/) include the original baseline.
 
 ```bash
 python -m evaluation verification --out runs/verification
@@ -111,11 +118,11 @@ The tests and scripted workflow execute repository-controlled commands and Pytho
 
 ### Google Colab
 
-Use a private, approved CPU notebook and upload only the source ZIP. Keep credentials and competition data out of the notebook. No Drive mount is required. In a fresh session run the following cells.
+Use a private, approved CPU notebook and upload [SpecTrace-main.zip](https://github.com/AtharvPS13/SpecTrace/archive/refs/heads/main.zip). Keep credentials and competition data out of the notebook. No Drive mount is required. In a fresh session run the following cells.
 
 ```python
-!unzip -q /content/ple-harness.zip -d /content
-%cd /content/ple-harness
+!unzip -q /content/SpecTrace-main.zip -d /content
+%cd /content/SpecTrace-main
 !pip -q install uv
 !uv venv --python 3.12 .venv
 !uv pip install --python .venv/bin/python -r requirements-dev.txt
@@ -136,4 +143,4 @@ A verifier can miss a requirement that never entered the register. The next eval
 
 [Initial audit and research](docs/INITIAL_AUDIT.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md) · [Interview guide](docs/INTERVIEW_PREPARATION.md) · [Résumé evidence](docs/RESUME_EVIDENCE.md)
 
-The code is licensed under [Apache 2.0](LICENSE). Optional Qwen weights and competition data are excluded and retain their own terms. Keep the entry private and follow the current competition sharing rules.
+The code is licensed under [Apache 2.0](LICENSE). Optional Qwen weights and competition data are excluded and retain their own terms. Follow the [competition sharing rules](https://www.kaggle.com/competitions/physical-engineerings-last-exam/rules) and keep gated project data out of this repository.
