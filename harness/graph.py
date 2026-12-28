@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from collections import defaultdict, deque
+import re
 
 
 class EvidenceGraph:
@@ -52,7 +53,7 @@ class EvidenceGraph:
                         (str(r["property"]), str(r.get("unit")), str(r.get("scope")))
                     ].append(r)
             for group in groups.values():
-                if len({str(r["threshold"]) for r in group}) > 1:
+                if any(r["threshold"] != group[0]["threshold"] for r in group[1:]):
                     result.append([r["id"] for r in group])
         return result
 
@@ -76,9 +77,8 @@ class EvidenceGraph:
             if hops >= depth:
                 continue
             for target, relation, scope in self.links.get(sid, []):
-                if (
-                    scope.casefold() not in ("all", "*")
-                    and scope.casefold() not in query.casefold()
+                if scope.casefold() not in ("all", "*") and not re.search(
+                    r"(?<![\w-])" + re.escape(scope) + r"(?![\w-])", query, re.I
                 ):
                     continue
                 queue.append((target, [*path, relation, target], hops + 1))

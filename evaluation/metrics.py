@@ -95,11 +95,14 @@ def summarize(rows: list[dict]) -> dict:
         success_rate=ok / n,
         wilson95=wilson(ok, n),
         answer_rate=avg("answer_correct"),
+        parsed_rate=avg("parsed"),
         constraint_rate=ratio(total("constraints_met"), total("constraints")),
         citation_correctness=ratio(total("correct_citations"), total("citations")),
         unsupported_claim_rate=ratio(total("unsupported"), total("claims")),
         selection_accuracy=ratio(total("selected"), total("decisions")),
-        argument_validity=ratio(total("valid_args"), total("tool_calls")),
+        argument_validity=ratio(total("valid_args"), total("tool_calls"))
+        if all("valid_args" in r for r in rows)
+        else None,
         execution_success=ratio(total("executed"), total("valid_args")),
         repair_rate=ratio(total("repaired"), total("repairs")),
         rollback_rate=ratio(total("restored"), total("rollbacks")),

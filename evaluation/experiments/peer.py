@@ -168,6 +168,8 @@ async def trial(name, config):
                 }
             phase = seed["phase"]
             if phase == "extract":
+                if config == "no_search":
+                    return calls(*ledgers, finish)
                 return calls(*ledgers, search, finish)
             if phase == "solve":
                 return calls(write(draft), checker(check_qty=name != "checker"), finish)
@@ -199,7 +201,20 @@ async def trial(name, config):
         orig_stage = Acceptance.stage
         orig_restore = Acceptance.restore
         orig_run = Acceptance.run
+        orig_dispatch = Controller.dispatch
         checks = []
+        saved = []
+        successful = []
+
+        async def dispatch(self, name, args):
+            result, image = await orig_dispatch(self, name, args)
+            if (
+                not result.get("isError")
+                and not result.get("exit_code")
+                and not result.get("timed_out")
+            ):
+                successful.append(name)
+            return result, image
 
         async def worker(self, phase, *args):
             if config == "no_repair" and phase == "repair":
@@ -207,6 +222,8 @@ async def trial(name, config):
             return await orig_worker(self, phase, *args)
 
         async def stage(self, review_repair=False):
+            if not review_repair:
+                saved.append(Path(out).read_bytes())
             await orig_stage(self, review_repair)
             if config == "no_rollback" and not review_repair:
                 self.mapping = {key: key for key in self.mapping}
@@ -255,6 +272,7 @@ async def trial(name, config):
             patch.dict(os.environ, flags),
             patch("harness.controller.Remote", remote),
             patch.object(Controller, "worker", worker),
+            patch.object(Controller, "dispatch", dispatch),
             patch.object(Acceptance, "stage", stage),
             patch.object(Acceptance, "run", verify),
             patch.object(Acceptance, "restore", restore),
@@ -288,6 +306,13 @@ async def trial(name, config):
         usage = [f for f in ev.frames if f["type"] == "usage"]
         # Each phase here uses one scripted batch. Count the calls actually returned.
         tools = len(actions)
+        if len(successful) != tools:
+            raise RuntimeError("A controlled tool call did not complete")
+        for event in events:
+            if event.get("event") == "model":
+                event["usage"]["source"] = "fixture"
+            if config == "no_rollback" and event.get("event") in {"rollback", "restore"}:
+                event["status"] = "disabled by experiment"
         repair = "repair" in phases
         rollback = "optimize" in phases and not checks[-1]["accepted"]
         return dict(
@@ -300,12 +325,14 @@ async def trial(name, config):
             usage_source="fixture",
             model_calls=len(model.requests),
             tool_calls=tools,
+            valid_args=len(successful),
+            executed=len(successful),
             latency_ms=ms,
             phases=phases,
             repairs=int(repair),
             repaired=int(repair and any(c["accepted"] for c in checks[1:])),
             rollbacks=int(rollback),
-            restored=int(rollback and final == good),
+            restored=int(rollback and Path(out).read_bytes() == saved[-1]),
             fixture_input=sum(f["input_tokens"] for f in usage),
             fixture_output=sum(f["output_tokens"] for f in usage),
             fixture_usd=sum(
