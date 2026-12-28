@@ -43,9 +43,9 @@ class Ledger:
             raise ValueError("TASK_BUDGET_USD must be positive and finite")
         if any(not math.isfinite(x) or x < 0 for x in vars(self.rates).values()):
             raise ValueError("Prices must be finite and nonnegative")
-        self.phases = defaultdict(float)
+        self.phases: defaultdict[str, float] = defaultdict(float)
         self.last_input = 0
-        self.records = []
+        self.records: list[dict] = []
 
     @property
     def spent(self) -> float:
