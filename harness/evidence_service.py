@@ -14,6 +14,7 @@ from pathlib import Path
 from taskbridge import Cancelled
 
 from . import formats
+from .graph import EvidenceGraph
 from .search import BM25, terms
 
 
@@ -142,7 +143,51 @@ class Evidence:
                 await worker.wait()
                 await err
 
-    def search(self, query="", cursor=0):
+    def search(self, query="", cursor=0, mode="graph"):
+        if mode == "lexical" or not query.strip() or cursor or not self.authority:
+            return self.lexical(query, cursor)
+        raw = self.lexical(query)
+        sources = self.rows["sources"]
+        if not any(
+            r.get("edges") or r.get("status") in ("excluded", "superseded")
+            for r in sources.values()
+        ):
+            return raw
+        hits = raw["hits"]
+        current = [
+            h
+            for h in hits
+            if sources.get(h["doc"], {}).get("status") not in ("excluded", "superseded")
+        ]
+        if mode == "current":
+            return {"hits": current, "next": raw["next"]}
+        graph = EvidenceGraph(self.rows)
+        seeds = list(dict.fromkeys(h["doc"] for h in hits))
+        paths = graph.expand(seeds, query)
+        found = []
+        for doc, path in paths.items():
+            hit = next(
+                (h for h in current if h["doc"] == doc and h["locator"] != "inventory"),
+                None,
+            )
+            if hit is None:
+                row = self.db.execute(
+                    "select id from chunks where doc=? order by (loc='inventory'),id limit 1",
+                    (doc,),
+                ).fetchone()
+                if row is None:
+                    continue
+                hit = self.read(row[0], 0, 360)
+            found.append({**hit, "via": path, "revision": sources[doc].get("revision")})
+        used = {h["id"] for h in found}
+        found.extend(h for h in current if h["id"] not in used)
+        return {
+            "hits": found[:8],
+            "next": raw["next"],
+            "conflicts": graph.conflicts()[:5],
+        }
+
+    def lexical(self, query="", cursor=0):
         if not query.strip():
             ids = [
                 r[0]
@@ -237,6 +282,8 @@ class Evidence:
         if kind == "sources":
             if record["id"] not in self.docs and not record.get("mcp_id"):
                 raise ValueError("unknown document; use mcp_id for an app object")
+            if not isinstance(record.get("edges", []), list):
+                raise ValueError("edges must be a list")
             for edge in record.get("edges", []):
                 if (
                     not isinstance(edge, dict)
@@ -275,6 +322,14 @@ class Evidence:
             if path.startswith(self.remote.scratch + "/"):
                 raise ValueError("deliverable must be a requested project output")
             record = {**record, "path": path}
+            previous = self.rows[kind].get(record["id"], {})
+            if previous.get("path", path) != path or any(
+                r["path"] == path and k != record["id"]
+                for k, r in self.rows[kind].items()
+            ):
+                raise ValueError(
+                    "output id and path must have a stable one-to-one mapping"
+                )
             self.remote.outputs.add(path)
         prior = self.rows[kind].get(record["id"], {})
         new = {**prior, **record}

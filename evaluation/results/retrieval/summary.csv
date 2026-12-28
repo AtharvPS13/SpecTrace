@@ -1,0 +1,6 @@
+answer_rate,argument_validity,avg_input,avg_model_calls,avg_output,avg_peak_python_bytes,avg_tool_calls,citation_correctness,config,constraint_rate,cost_per_success,cost_per_task,execution_success,false_acceptance,false_rejection,median_ms,mrr,n,p95_ms,parsed_rate,passed,precision_at_3,recall_at_3,repair_rate,rollback_rate,selection_accuracy,success_rate,unsupported_claim_rate,wilson95
+,,,,,1710.7,,,lexical,,,,,,,0.03736632,0.4375,40,0.07873456,,16,0.3333333333333333,0.6833333333333333,,,,0.4,,"(0.2634832568429225, 0.5540410633965341)"
+,,,,,1651.7,,,bm25,,,,,,,0.018379720000000002,0.4375,40,0.0243188,,16,0.3333333333333333,0.6833333333333333,,,,0.4,,"(0.2634832568429225, 0.5540410633965341)"
+,,,,,2358.7,,,current,,,,,,,0.03922264,1.0,40,0.08558996,,16,0.3333333333333333,0.6833333333333333,,,,0.4,,"(0.2634832568429225, 0.5540410633965341)"
+,,,,,5446.6,,,graph,,,,,,,0.0807596,1.0,40,0.23516692,,40,0.5666666666666667,1.0,,,,1.0,,"(0.9123783988027179, 1.0)"
+,,,,,4510.5,,,drop_link,,,,,,,0.05610114,1.0,40,0.11652676,,16,0.3333333333333333,0.6833333333333333,,,,0.4,,"(0.2634832568429225, 0.5540410633965341)"

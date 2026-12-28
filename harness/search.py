@@ -26,7 +26,7 @@ class BM25:
         scores = defaultdict(float)
         count = len(self.length)
         mean = self.total / max(1, count)
-        for t in set(terms(query)):
+        for t in sorted(set(terms(query))):
             hits = self.post.get(t, {})
             idf = math.log1p((count - len(hits) + 0.5) / (len(hits) + 0.5))
             for key, f in hits.items():

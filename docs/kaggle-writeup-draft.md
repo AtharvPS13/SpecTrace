@@ -1,5 +1,7 @@
 # Checking engineering deliverables before optimizing them
 
+> Historical draft from dce1dec. The [new experiments](EXPERIMENTS.md) use synthetic tasks and cannot fill the missing official results.
+
 **Stage 1 writeup draft · AtharvPS13 · Gemini 4 Neon**
 
 An engineering schedule can become cheaper when a required row disappears. A model that compares only totals can mistake that omission for an improvement. Our harness keeps a copy of the last candidate that passed its checks. Before accepting a cheaper proposal, it reopens the exported files, checks their contents against the requirements, and compares objectives in the same units.

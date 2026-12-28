@@ -1,0 +1,334 @@
+{
+  "totals": {
+    "covered_lines": 2014,
+    "num_statements": 2609,
+    "percent_covered": 77.19432732847834,
+    "percent_covered_display": "77",
+    "missing_lines": 595,
+    "excluded_lines": 0,
+    "percent_statements_covered": 77.19432732847834,
+    "percent_statements_covered_display": "77"
+  },
+  "files": {
+    "evaluation/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "evaluation/__main__.py": {
+      "covered_lines": 0,
+      "num_statements": 37,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 37,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "evaluation/compare.py": {
+      "covered_lines": 22,
+      "num_statements": 29,
+      "percent_covered": 75.86206896551724,
+      "percent_covered_display": "76",
+      "missing_lines": 7,
+      "excluded_lines": 0,
+      "percent_statements_covered": 75.86206896551724,
+      "percent_statements_covered_display": "76"
+    },
+    "evaluation/datasets/generate.py": {
+      "covered_lines": 61,
+      "num_statements": 63,
+      "percent_covered": 96.82539682539682,
+      "percent_covered_display": "97",
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent_statements_covered": 96.82539682539682,
+      "percent_statements_covered_display": "97"
+    },
+    "evaluation/experiments/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "evaluation/experiments/peer.py": {
+      "covered_lines": 0,
+      "num_statements": 150,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 150,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "evaluation/experiments/verification.py": {
+      "covered_lines": 49,
+      "num_statements": 75,
+      "percent_covered": 65.33333333333333,
+      "percent_covered_display": "65",
+      "missing_lines": 26,
+      "excluded_lines": 0,
+      "percent_statements_covered": 65.33333333333333,
+      "percent_statements_covered_display": "65"
+    },
+    "evaluation/experiments/workflow.py": {
+      "covered_lines": 0,
+      "num_statements": 24,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 24,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "evaluation/live.py": {
+      "covered_lines": 54,
+      "num_statements": 54,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "evaluation/metrics.py": {
+      "covered_lines": 45,
+      "num_statements": 46,
+      "percent_covered": 97.82608695652173,
+      "percent_covered_display": "98",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.82608695652173,
+      "percent_statements_covered_display": "98"
+    },
+    "evaluation/official.py": {
+      "covered_lines": 13,
+      "num_statements": 17,
+      "percent_covered": 76.47058823529412,
+      "percent_covered_display": "76",
+      "missing_lines": 4,
+      "excluded_lines": 0,
+      "percent_statements_covered": 76.47058823529412,
+      "percent_statements_covered_display": "76"
+    },
+    "evaluation/offline.py": {
+      "covered_lines": 78,
+      "num_statements": 80,
+      "percent_covered": 97.5,
+      "percent_covered_display": "98",
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.5,
+      "percent_statements_covered_display": "98"
+    },
+    "evaluation/report.py": {
+      "covered_lines": 41,
+      "num_statements": 43,
+      "percent_covered": 95.34883720930233,
+      "percent_covered_display": "95",
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.34883720930233,
+      "percent_statements_covered_display": "95"
+    },
+    "evaluation/retrieval.py": {
+      "covered_lines": 50,
+      "num_statements": 50,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "harness/__init__.py": {
+      "covered_lines": 0,
+      "num_statements": 0,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "harness/acceptance_runner.py": {
+      "covered_lines": 89,
+      "num_statements": 103,
+      "percent_covered": 86.40776699029126,
+      "percent_covered_display": "86",
+      "missing_lines": 14,
+      "excluded_lines": 0,
+      "percent_statements_covered": 86.40776699029126,
+      "percent_statements_covered_display": "86"
+    },
+    "harness/controller.py": {
+      "covered_lines": 322,
+      "num_statements": 366,
+      "percent_covered": 87.97814207650273,
+      "percent_covered_display": "88",
+      "missing_lines": 44,
+      "excluded_lines": 0,
+      "percent_statements_covered": 87.97814207650273,
+      "percent_statements_covered_display": "88"
+    },
+    "harness/evidence_service.py": {
+      "covered_lines": 159,
+      "num_statements": 206,
+      "percent_covered": 77.18446601941747,
+      "percent_covered_display": "77",
+      "missing_lines": 47,
+      "excluded_lines": 0,
+      "percent_statements_covered": 77.18446601941747,
+      "percent_statements_covered_display": "77"
+    },
+    "harness/formats.py": {
+      "covered_lines": 82,
+      "num_statements": 111,
+      "percent_covered": 73.87387387387388,
+      "percent_covered_display": "74",
+      "missing_lines": 29,
+      "excluded_lines": 0,
+      "percent_statements_covered": 73.87387387387388,
+      "percent_statements_covered_display": "74"
+    },
+    "harness/graph.py": {
+      "covered_lines": 59,
+      "num_statements": 60,
+      "percent_covered": 98.33333333333333,
+      "percent_covered_display": "98",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 98.33333333333333,
+      "percent_statements_covered_display": "98"
+    },
+    "harness/llm_client.py": {
+      "covered_lines": 132,
+      "num_statements": 148,
+      "percent_covered": 89.1891891891892,
+      "percent_covered_display": "89",
+      "missing_lines": 16,
+      "excluded_lines": 0,
+      "percent_statements_covered": 89.1891891891892,
+      "percent_statements_covered_display": "89"
+    },
+    "harness/mcp_gateway.py": {
+      "covered_lines": 53,
+      "num_statements": 56,
+      "percent_covered": 94.64285714285714,
+      "percent_covered_display": "95",
+      "missing_lines": 3,
+      "excluded_lines": 0,
+      "percent_statements_covered": 94.64285714285714,
+      "percent_statements_covered_display": "95"
+    },
+    "harness/pricing.py": {
+      "covered_lines": 43,
+      "num_statements": 44,
+      "percent_covered": 97.72727272727273,
+      "percent_covered_display": "98",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.72727272727273,
+      "percent_statements_covered_display": "98"
+    },
+    "harness/remote.py": {
+      "covered_lines": 84,
+      "num_statements": 107,
+      "percent_covered": 78.50467289719626,
+      "percent_covered_display": "79",
+      "missing_lines": 23,
+      "excluded_lines": 0,
+      "percent_statements_covered": 78.50467289719626,
+      "percent_statements_covered_display": "79"
+    },
+    "harness/search.py": {
+      "covered_lines": 26,
+      "num_statements": 26,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "harness/streaming.py": {
+      "covered_lines": 59,
+      "num_statements": 88,
+      "percent_covered": 67.04545454545455,
+      "percent_covered_display": "67",
+      "missing_lines": 29,
+      "excluded_lines": 0,
+      "percent_statements_covered": 67.04545454545455,
+      "percent_statements_covered_display": "67"
+    },
+    "harness/task_audit.py": {
+      "covered_lines": 300,
+      "num_statements": 372,
+      "percent_covered": 80.64516129032258,
+      "percent_covered_display": "81",
+      "missing_lines": 72,
+      "excluded_lines": 0,
+      "percent_statements_covered": 80.64516129032258,
+      "percent_statements_covered_display": "81"
+    },
+    "harness/task_runtime.py": {
+      "covered_lines": 112,
+      "num_statements": 129,
+      "percent_covered": 86.82170542635659,
+      "percent_covered_display": "87",
+      "missing_lines": 17,
+      "excluded_lines": 0,
+      "percent_statements_covered": 86.82170542635659,
+      "percent_statements_covered_display": "87"
+    },
+    "harness/telemetry.py": {
+      "covered_lines": 52,
+      "num_statements": 52,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "harness/tools.py": {
+      "covered_lines": 14,
+      "num_statements": 15,
+      "percent_covered": 93.33333333333333,
+      "percent_covered_display": "93",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 93.33333333333333,
+      "percent_statements_covered_display": "93"
+    },
+    "harness/write_policy.py": {
+      "covered_lines": 0,
+      "num_statements": 40,
+      "percent_covered": 0.0,
+      "percent_covered_display": "0",
+      "missing_lines": 40,
+      "excluded_lines": 0,
+      "percent_statements_covered": 0.0,
+      "percent_statements_covered_display": "0"
+    },
+    "serve.py": {
+      "covered_lines": 15,
+      "num_statements": 18,
+      "percent_covered": 83.33333333333333,
+      "percent_covered_display": "83",
+      "missing_lines": 3,
+      "excluded_lines": 0,
+      "percent_statements_covered": 83.33333333333333,
+      "percent_statements_covered_display": "83"
+    }
+  }
+}

@@ -24,6 +24,7 @@ from .mcp_gateway import Gateway
 from .pricing import BudgetEnd
 from .remote import Remote
 from .tools import TOOLS, validate
+from .telemetry import Trace, LoopGuard
 
 PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
 SYSTEM = (PROMPTS / "engineer.txt").read_text()
@@ -47,7 +48,13 @@ class Controller:
         self.g = Gateway(self.remote, state)
         self.a = Acceptance(self.remote, self.e, enabled("ENABLE_MUTATION_AUDIT"))
         self.model = Model(session)
-        self.phase = "extract"
+        self.phase = "initialize"
+        self.trace = Trace(
+            str(getattr(session, "task", {}).get("session") or session.instruction),
+            self.model.name,
+        )
+        self.model.trace = self.trace
+        self.trace.record(self.phase, "phase")
         self.history = []
         self.exchanges = []
         self.tiles = set()
@@ -59,6 +66,7 @@ class Controller:
         self.adaptive = enabled("ADAPTIVE_EFFORT")
         self.primary = os.getenv("PRIMARY_EFFORT", "high")
         self.disputed = False
+        self.final_status = None
         self.fast = False
 
     def reserve(self) -> float:
@@ -78,7 +86,7 @@ class Controller:
         )
 
     async def epoch(self, phase: str) -> None:
-        self.phase = phase
+        self.transition(phase)
         self.history = [
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": self.s.instruction},
@@ -190,7 +198,31 @@ class Controller:
             return {"bytes": await r.io.write_file(path, args["text"])}, None
         raise ValueError("unsupported tool")
 
+    def transition(self, phase: str):
+        if phase not in {
+            "extract",
+            "solve",
+            "verify",
+            "repair",
+            "audit",
+            "optimize",
+            "finalize",
+        }:
+            raise ValueError("invalid phase")
+        self.phase = phase
+        self.trace.record(phase, "phase")
+
+    async def verify(self, action, **kwargs):
+        self.transition("verify")
+        before = time.monotonic()
+        report = await self.a.run(action, **kwargs)
+        self.trace.record(
+            "verify", action, report["verdict"], elapsed=time.monotonic() - before
+        )
+        return report
+
     async def worker(self, phase: str, instruction: str, max_turns: int) -> None:
+        guard = LoopGuard()
         await self.epoch(phase)
         self.history.append({"role": "user", "content": instruction})
         for _ in range(max_turns):
@@ -215,16 +247,32 @@ class Controller:
                     }
                 )
                 continue
+            if guard.observe(calls):
+                self.trace.record(phase, "loop", "stopped")
+                self.last_summary = "Repeated action limit reached."
+                return
             exchange = [turn]
             images = []
             new_tiles = set()
             done = False
             for c in calls:
                 name = c["function"]["name"]
+                started = time.monotonic()
+                valid = False
+                status = "ok"
                 try:
                     args = json.loads(c["function"]["arguments"])
+                    validate(name, args)
+                    valid = True
+                    guard.before(name, args)
                     async with asyncio.timeout_at(self.deadline - self.reserve()):
                         result, image = await self.dispatch(name, args)
+                    if (
+                        result.get("isError")
+                        or result.get("timed_out")
+                        or result.get("exit_code")
+                    ):
+                        status = "error"
                     if image and result["tile"] not in self.tiles:
                         images.append(image)
                         self.tiles.add(result["tile"])
@@ -232,6 +280,16 @@ class Controller:
                     if name == "declare_phase_complete":
                         self.last_summary = args["summary"]
                         done = True
+                except TimeoutError:
+                    self.trace.record(
+                        phase,
+                        "tool",
+                        "timeout",
+                        tool=name,
+                        valid=valid,
+                        elapsed=time.monotonic() - started,
+                    )
+                    raise
                 except (
                     ValueError,
                     KeyError,
@@ -241,10 +299,28 @@ class Controller:
                     jsonschema.ValidationError,
                     OSError,
                 ) as err:
+                    status = "error"
+                    if isinstance(err, jsonschema.ValidationError):
+                        valid = False
                     result = {
                         "error": str(err)[:1400],
                         "action": "inspect evidence or correct arguments before retry",
                     }
+                self.trace.record(
+                    phase,
+                    "tool",
+                    status,
+                    tool=name,
+                    valid=valid,
+                    elapsed=time.monotonic() - started,
+                    docs=tuple(
+                        h["doc"]
+                        for h in result.get("hits", [])
+                        if isinstance(h, dict) and "doc" in h
+                    )
+                    if name == "evidence_search"
+                    else (),
+                )
                 answer = json.dumps(result, ensure_ascii=False)
                 if len(answer) > 16000 and name != "mcp_schema":
                     answer = json.dumps(
@@ -413,6 +489,12 @@ class Controller:
                 10,
             )
             qa = await self.a.run("format") if self.remote.outputs else None
+            self.transition("finalize")
+            if qa:
+                self.trace.record("finalize", "format", qa["verdict"])
+                self.final_status = (
+                    "FORMAT_ONLY" if qa["verdict"] == "PASS" else qa["verdict"]
+                )
             if qa and qa["verdict"] == "PASS" and self.last_summary:
                 self.s.final_message = self.last_summary
                 return self.last_summary
@@ -427,16 +509,16 @@ class Controller:
             "Write early valid deliverables and an independent scratch/audit.py. Test it on the serialized outputs; close the phase with computed results.",
             48,
         )
-        for _ in range(5):
+        for attempt in range(6):
             if not self.available():
                 break
-            report = await self.a.run("promote")
+            report = await self.verify("promote")
             if report["verdict"] == "PASS":
                 self.s.final_message = self.a.summary("Accepted checkpoint.")
                 break
             sig = compact_text(report, 3000)
             self.failures[sig] += 1
-            if self.failures[sig] > 2:
+            if self.failures[sig] > 2 or attempt == 5:
                 break
             strategy = (
                 "Use a different extraction or calculation method."
@@ -445,7 +527,11 @@ class Controller:
             )
             await self.worker("repair", strategy + " " + sig, 10)
         if enabled("ENABLE_FRESH_AUDIT") and self.available() and self.remote.outputs:
+            self.transition("audit")
             self.a.findings = await self.critic()
+            self.trace.record(
+                "audit", "review", "disputed" if self.a.findings else "PASS"
+            )
             self.disputed = bool(self.a.findings)
             self.a.review_status = "UNKNOWN" if self.disputed else "PASS"
             if self.disputed:
@@ -464,7 +550,7 @@ class Controller:
                 documented = all(
                     self.e.rows["decisions"].get(k, {}).get("locator") for k in keys
                 )
-                report = await self.a.run(
+                report = await self.verify(
                     "promote" if documented else "check", extra_required=keys
                 )
                 # A passing rerun of the identical script cannot resolve a new finding.
@@ -515,7 +601,9 @@ class Controller:
                 "Optimize only the staged candidate using the mapped paths. Keep all project final files intact. Stop after one verified proposal.",
                 14,
             )
-            improved = await self.a.run("promote")
+            improved = await self.verify("promote")
+            if "manifest" not in improved:
+                self.trace.record("optimize", "proposal", "rejected")
             self.last_summary = (
                 "The staged proposal was accepted."
                 if "manifest" in improved
@@ -526,9 +614,19 @@ class Controller:
         return await self.finalize()
 
     async def finalize(self) -> str:
+        self.transition("finalize")
         if self.a.incumbent:
+            rejected = bool(self.a.mapping) and "manifest" not in self.a.last
             await self.a.restore()
+            self.trace.record(
+                "finalize", "rollback" if rejected else "restore", "verified"
+            )
         qa = await self.a.run("format") if self.remote.outputs else None
+        self.final_status = (
+            "UNKNOWN" if self.disputed else self.a.last.get("verdict", "UNKNOWN")
+        )
+        if qa and qa["verdict"] != "PASS":
+            self.final_status = qa["verdict"]
         self.s.final_message = self.a.summary(
             self.last_summary or "Completed the available checks.", qa
         )
@@ -565,6 +663,12 @@ async def run_task(session: Session) -> str:
         finally:
             try:
                 if not session.cancelled.is_set():
+                    verdict = c.final_status or "UNKNOWN"
+                    c.trace.record(
+                        c.phase, "final", verdict, elapsed=time.monotonic() - c.started
+                    )
+                    for frame in c.trace.frames():
+                        await session.log(frame)
                     await session.log(
                         json.dumps(
                             {

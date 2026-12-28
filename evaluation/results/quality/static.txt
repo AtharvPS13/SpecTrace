@@ -1,0 +1,6 @@
+Checked 43 packages in 1ms
+All installed packages are compatible
+ruff 0.17.8
+All checks passed!
+mypy 2.5.0 (compiled: yes)
+Success: no issues found in 4 source files

@@ -1,0 +1,26 @@
+{
+  "original to proposed": {
+    "n": 25,
+    "wins": 9,
+    "losses": 0,
+    "ties": 16,
+    "delta": 0.36,
+    "bootstrap95": [
+      0.16,
+      0.56
+    ],
+    "mean_latency_delta_ms": -316.79030936003073
+  },
+  "no_mutation to proposed": {
+    "n": 25,
+    "wins": 3,
+    "losses": 0,
+    "ties": 22,
+    "delta": 0.12,
+    "bootstrap95": [
+      0.0,
+      0.24
+    ],
+    "mean_latency_delta_ms": 322.2307551199947
+  }
+}

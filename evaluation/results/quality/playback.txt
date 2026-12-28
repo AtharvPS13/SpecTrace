@@ -1,0 +1,2 @@
+1340 × 930 passed all scenarios, tabs and byte comparisons
+390 × 844 passed all scenarios, tabs and byte comparisons
